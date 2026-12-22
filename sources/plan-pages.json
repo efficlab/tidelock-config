@@ -1,0 +1,14 @@
+{
+ "claude.pro": "found",
+ "claude.max": "found",
+ "claude.ultra": "found",
+ "codex.plus": "missing",
+ "codex.pro100": "found",
+ "codex.pro200": "found",
+ "codex.pro500": "missing",
+ "agy.pro": "missing",
+ "agy.ultra5": "missing",
+ "agy.ultra20": "missing",
+ "devin.pro": "found",
+ "devin.max": "found"
+}

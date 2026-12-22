@@ -1,0 +1,8 @@
+{
+ "claude-opus-4-1": null,
+ "claude-opus-4": null,
+ "claude-sonnet-4": null,
+ "gemini-3.1-pro": "gemini/gemini-3.1-pro-preview",
+ "gemini-3-pro": null,
+ "gemini-3-flash": "gemini/gemini-3-flash-preview"
+}

@@ -1,0 +1,33 @@
+name: Weekly plan page check
+
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check plan prices on the vendor pages
+        id: plans
+        run: node tools/check-plan-pages.mjs --body "$RUNNER_TEMP/plans.md" >> "$GITHUB_OUTPUT"
+      - name: Report
+        if: steps.plans.outputs.alert == 'true'
+        run: node tools/issue.mjs "套餐价格页有变化，请核对" "$RUNNER_TEMP/plans.md"
+      - name: Remember page states
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/plan-pages.json
+          # [skip ci]: a state file change must not republish the site without the daily stamp.
+          git diff --cached --quiet || { git commit -q -m "Record plan page states [skip ci]" && git push -q; }

@@ -3,12 +3,17 @@ name: Publish feeds
 on:
   push:
     branches: [main]
+    # Only content changes publish; other pushes would republish an older checkedAt than the daily stamp.
+    paths:
+      - 'feeds/**'
+      - 'keys/**'
+      - 'tools/build.mjs'
+      - 'tools/verify.mjs'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -17,6 +22,10 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -33,3 +42,14 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # A merged price PR carries the date it was proposed: run the daily job so the published feed is stamped today.
+  restamp:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run daily.yml -R "${{ github.repository }}"
+        env:
+          GH_TOKEN: ${{ github.token }}

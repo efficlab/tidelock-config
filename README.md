@@ -19,12 +19,27 @@ Published with GitHub Pages:
 Every feed carries `schema`, `version`, `keyId` and `checkedAt`, and is signed with Ed25519 over its exact bytes.
 The apps ship the public keys in `keys/trusted-keys.json` (a current key and a standby key) and discard any feed
 whose signature, key or schema they do not recognise, keeping the copy they already have. Private keys are never
-stored in this repository.
+stored in this repository: the owner keeps them offline, and the current key is also a secret of the `feed-signing`
+environment for the daily job.
 
 ## One-time setup
 
 1. Repository settings, Pages: source "GitHub Actions".
-2. DNS: `CNAME tidelock-config -> efficlab.github.io`; then set the custom domain in Pages settings and turn on Enforce HTTPS. Verify `efficlab.com` for the organisation so no other account can claim the subdomain.
+2. Environment `feed-signing` (deployment branches: `main` only) with the secret `TIDELOCK_FEED_KEY_K1` = the PEM of `k1`.
+3. Organisation settings, Actions, Workflow permissions: allow GitHub Actions to create pull requests (otherwise proposals arrive as issues).
+4. DNS: `CNAME tidelock-config -> efficlab.github.io`; then set the custom domain in Pages settings and turn on Enforce HTTPS. Verify `efficlab.com` for the organisation so no other account can claim the subdomain.
+
+## Automation
+
+| Workflow | When | What |
+| --- | --- | --- |
+| `pages.yml` | pushes to `main` that touch feeds, keys or the build tools | verifies all signatures, publishes the site, then runs `daily.yml` to stamp it |
+| `daily.yml` | daily 03:17 UTC | compares API prices with LiteLLM's public price file; on a change or a new model, signs the proposal on branch `auto/price-catalog` and opens a PR (merging it = approval; if the organisation forbids Actions PRs, an issue with a one-click compare link instead). The branch is never overwritten once someone else commits to it. Otherwise re-stamps `checkedAt` on the published feed and re-signs it. Stops re-stamping if the check fails (including a tracked model disappearing from LiteLLM) or a proposal has waited more than 7 days |
+| `plans.yml` | Mondays | checks that each plan's price still appears on its vendor page; opens an issue when one disappears or the page becomes unreachable (plan prices are only edited by hand). Plans that were never found on their page (JavaScript-rendered or blocked pages) are listed in each alert but cannot alert on their own |
+
+Signing in CI uses the `TIDELOCK_FEED_KEY_K1` secret of the `feed-signing` environment (main branch only).
+`sources/litellm-map.json` maps catalog models to LiteLLM keys (`null` = not tracked); keys in
+`sources/litellm-ignore.json` are never proposed as new models.
 
 ## Updating a feed
 

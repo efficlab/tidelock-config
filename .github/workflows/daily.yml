@@ -1,0 +1,156 @@
+name: Daily price check
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: daily-price-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # Holds the signing key; the environment only accepts the main branch.
+    environment: feed-signing
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    outputs:
+      publish: ${{ steps.stamp.outputs.publish }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Load signing key
+        env:
+          KEY: ${{ secrets.TIDELOCK_FEED_KEY_K1 }}
+        run: |
+          install -d -m 700 "$RUNNER_TEMP/keys"
+          (umask 077 && printf '%s\n' "$KEY" > "$RUNNER_TEMP/keys/k1.pem")
+          echo "TIDELOCK_FEED_KEY_DIR=$RUNNER_TEMP/keys" >> "$GITHUB_ENV"
+
+      - name: Compare with LiteLLM
+        id: sync
+        continue-on-error: true
+        run: node tools/sync-litellm.mjs --summary "$RUNNER_TEMP/summary.json" --body "$RUNNER_TEMP/pr.md" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the price PR
+        if: steps.sync.outcome == 'success' && steps.sync.outputs.changed == 'true'
+        run: |
+          bot="41898282+github-actions[bot]@users.noreply.github.com"
+          pending=$( [ "$(gh pr view auto/price-catalog --json state -q .state 2>/dev/null)" = "OPEN" ] && echo yes || true )
+          [ -n "$pending" ] || pending=$(node tools/issue.mjs --created-at "价格表有更新，等你确认" || true)
+          # Only an open proposal is protected; a branch left over from a merged or closed proposal is rebuilt.
+          if [ -n "$pending" ] && git fetch -q origin auto/price-catalog 2>/dev/null; then
+            if [ "$(git log -1 --format=%ae FETCH_HEAD)" != "$bot" ]; then
+              # The owner edited the proposal branch: never overwrite it.
+              echo "auto/price-catalog has commits by someone else: leaving it alone."; git checkout -q feeds/price-catalog.json; exit 0
+            fi
+            git show FETCH_HEAD:feeds/price-catalog.json > "$RUNNER_TEMP/previous.json"
+            if node tools/same-proposal.mjs feeds/price-catalog.json "$RUNNER_TEMP/previous.json"; then
+              echo "Same proposal as the open branch: nothing to update."; git checkout -q feeds/price-catalog.json; exit 0
+            fi
+          fi
+          node tools/sign.mjs price-catalog
+          git config user.name "github-actions[bot]"
+          git config user.email "$bot"
+          git switch -C auto/price-catalog
+          git add feeds/price-catalog.json feeds/price-catalog.json.sig
+          git commit -q -m "Update price catalog from LiteLLM"
+          git push -q -f origin auto/price-catalog
+          git switch -q main
+          if [ "$(gh pr view auto/price-catalog --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit auto/price-catalog --body-file "$RUNNER_TEMP/pr.md"
+          elif ! gh pr create --head auto/price-catalog --base main --title "价格表更新（LiteLLM 自动核对）" --body-file "$RUNNER_TEMP/pr.md"; then
+            # The organisation may not allow Actions to open PRs: fall back to an issue with a one-click compare link.
+            compare="${{ github.server_url }}/${{ github.repository }}/compare/main...auto/price-catalog?expand=1"
+            printf '%s\n\n点这里创建并合并 PR：%s\n' "$(cat "$RUNNER_TEMP/pr.md")" "$compare" > "$RUNNER_TEMP/issue.md"
+            node tools/issue.mjs "价格表有更新，等你确认" "$RUNNER_TEMP/issue.md"
+          fi
+
+      - name: Report a failed check
+        if: steps.sync.outcome != 'success'
+        run: |
+          git checkout -q feeds/price-catalog.json
+          {
+            echo '每天的价格自动核对没跑成功：LiteLLM 价格文件拿不到、格式变了，或者价格表跟踪的模型在里面找不到了。今天不更新核对日期。'
+            [ -f "$RUNNER_TEMP/pr.md" ] && { echo; cat "$RUNNER_TEMP/pr.md"; }
+            echo; echo "运行记录：$RUN_URL"
+          } > "$RUNNER_TEMP/fail.md"
+          node tools/issue.mjs "价格自动核对失败" "$RUNNER_TEMP/fail.md"
+
+      - name: Close a settled proposal
+        if: steps.sync.outcome == 'success' && steps.sync.outputs.changed == 'false'
+        run: |
+          note="价格表已和 LiteLLM 一致（提议已合并或不再需要）：$RUN_URL"
+          node tools/issue.mjs --close "价格表有更新，等你确认" "$note"
+          # Close a bot-only PR that no longer applies (ignored model, reverted price); a branch the owner edited stays.
+          if [ "$(gh pr view auto/price-catalog --json state -q .state 2>/dev/null)" = "OPEN" ] && git fetch -q origin auto/price-catalog \
+             && [ "$(git log -1 --format=%ae FETCH_HEAD)" = "41898282+github-actions[bot]@users.noreply.github.com" ]; then
+            gh pr close auto/price-catalog --comment "$note"
+          fi
+
+      - name: Close a recovered failure
+        if: steps.sync.outcome == 'success'
+        run: node tools/issue.mjs --close "价格自动核对失败" "今天的核对已恢复：$RUN_URL"
+
+      - name: Build and re-stamp the site
+        id: stamp
+        run: |
+          created=$(gh pr view auto/price-catalog --json state,createdAt -q 'select(.state=="OPEN") | .createdAt' 2>/dev/null || true)
+          # Without a PR (the organisation may forbid Actions PRs) the waiting proposal is the fallback issue.
+          [ -n "$created" ] || created=$(node tools/issue.mjs --created-at "价格表有更新，等你确认" || true)
+          if [ "${{ steps.sync.outcome }}" != "success" ]; then
+            echo "Check failed: not re-stamping."; echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif [ -n "$created" ] && [ $(( $(date +%s) - $(date -d "$created" +%s) )) -gt 604800 ]; then
+            # A known price change has waited more than 7 days: stop renewing checkedAt so the apps show the price as unchecked.
+            echo "Price PR open for more than 7 days: not re-stamping."; echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            node tools/build.mjs
+            node tools/stamp.mjs
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Remove signing key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.stamp.outputs.publish == 'true'
+        with:
+          path: site
+
+      # Scheduled workflows stop after 60 days without repository activity; re-enabling resets the timer.
+      - name: Keep the schedule alive
+        if: always()
+        run: |
+          for wf in daily.yml plans.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable" || true
+          done
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
