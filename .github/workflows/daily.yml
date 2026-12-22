@@ -117,7 +117,7 @@ jobs:
             echo "Price PR open for more than 7 days: not re-stamping."; echo "publish=false" >> "$GITHUB_OUTPUT"
           else
             node tools/build.mjs
-            node tools/stamp.mjs
+            node tools/stamp.mjs price-catalog
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 

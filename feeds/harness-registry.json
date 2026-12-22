@@ -1,0 +1,1315 @@
+{
+ "schema": 1,
+ "version": "2026-12-22.1",
+ "keyId": "k1",
+ "checkedAt": "2026-12-22T16:00:00Z",
+ "harnesses": [
+  {
+   "binaries": [
+    "agy"
+   ],
+   "brewIsCask": false,
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "args": [
+       "login",
+       "--status"
+      ],
+      "type": "command_exit_zero",
+      "unauthenticatedPattern": "not signed in|not logged in|unauthenticated"
+     },
+     {
+      "path": "~/.gemini/antigravity/oauth_creds.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [
+      "login"
+     ],
+     "displayCommand": "agy login",
+     "hintZH": "在浏览器中完成 Google 官方授权登录",
+     "mode": "interactive_terminal"
+    },
+    "nativeUpgradeArgs": [
+     "update"
+    ],
+    "relaySpec": {
+     "baseArgs": [
+      "acp",
+      "--stdio"
+     ],
+     "helpProbeSubcommand": "acp",
+     "optionalFlags": [],
+     "permissionModeArgs": {
+      "auto": [
+       "--dangerously-skip-permissions"
+      ],
+      "plan": [
+       "--sandbox"
+      ]
+     },
+     "requiredHelpTokens": [
+      "acp"
+     ],
+     "tier": "acp"
+    },
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptFlag": "--prompt-interactive",
+     "promptStyle": "flag_equals"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "cliJson": {
+      "args": [
+       "usage",
+       "--json"
+      ],
+      "parserKind": "agy_json"
+     },
+     "fallbacks": [
+      "pty_probe"
+     ],
+     "ptyProbe": {
+      "cooldownSeconds": 900,
+      "launchArgs": [],
+      "patterns": [
+       {
+        "label": "Weekly",
+        "regex": "(?:\\bweekly\\b|\\b7-?day\\b|周限额|周配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Weekly"
+       },
+       {
+        "label": "5h",
+        "regex": "(?:\\b5-?h(?:our)?\\b|\\bcurrent\\s+session\\b|\\bsession\\s+limit\\b|5小时)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "5h"
+       },
+       {
+        "label": "Daily",
+        "regex": "(?:\\bdaily\\b|\\b24-?h\\b|日限额|日配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Daily"
+       }
+      ],
+      "probeCommand": "/usage",
+      "readyPatterns": [],
+      "waitMillis": 2200
+     },
+     "strategy": "cli_json"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "Antigravity CLI",
+   "id": "agy",
+   "installRecipes": [
+    {
+     "channel": "native_script",
+     "displayCommand": "curl -fsSL https://antigravity.google/cli/install.sh | bash",
+     "scriptURL": "https://antigravity.google/cli/install.sh",
+     "shell": "bash"
+    }
+   ],
+   "logoKey": "agy",
+   "maker": "Google",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "claude"
+   ],
+   "brewIsCask": false,
+   "brewPackageName": "claude-code",
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "path": "~/.claude/.credentials.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     },
+     {
+      "path": "~/.claude.json",
+      "requiredPattern": "oauthAccount|claudeAiOauth|accessToken",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [],
+     "displayCommand": "claude  # /login",
+     "hintZH": "进入终端后输入 /login 完成 Anthropic 官方订阅登录",
+     "mode": "interactive_terminal"
+    },
+    "nativeUpgradeArgs": [
+     "update"
+    ],
+    "relaySpec": {
+     "baseArgs": [
+      "-p",
+      "--input-format",
+      "stream-json",
+      "--output-format",
+      "stream-json"
+     ],
+     "modelFlag": "--model",
+     "optionalFlags": [
+      "--verbose",
+      "--include-partial-messages"
+     ],
+     "permissionModeArgs": {
+      "accept-edits": [
+       "--permission-mode",
+       "acceptEdits",
+       "--permission-prompt-tool",
+       "stdio"
+      ],
+      "ask": [
+       "--permission-mode",
+       "default",
+       "--permission-prompt-tool",
+       "stdio"
+      ],
+      "auto": [
+       "--dangerously-skip-permissions",
+       "--permission-prompt-tool",
+       "stdio"
+      ],
+      "plan": [
+       "--permission-mode",
+       "plan",
+       "--permission-prompt-tool",
+       "stdio"
+      ]
+     },
+     "requiredHelpTokens": [
+      "--input-format",
+      "--output-format"
+     ],
+     "resumeStyle": "flag",
+     "resumeToken": "--resume",
+     "tier": "bidirectional_stream_json"
+    },
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptStyle": "double_dash"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [
+      "passive_only"
+     ],
+     "ptyProbe": {
+      "cooldownSeconds": 900,
+      "launchArgs": [],
+      "patterns": [
+       {
+        "label": "Weekly",
+        "regex": "(?:\\bweekly\\b|\\b7-?day\\b|周限额|周配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Weekly"
+       },
+       {
+        "label": "5h",
+        "regex": "(?:\\b5-?h(?:our)?\\b|\\bcurrent\\s+session\\b|\\bsession\\s+limit\\b|5小时)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "5h"
+       },
+       {
+        "label": "Daily",
+        "regex": "(?:\\bdaily\\b|\\b24-?h\\b|日限额|日配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Daily"
+       }
+      ],
+      "probeCommand": "/usage",
+      "readyPatterns": [
+       ">",
+       "claude",
+       "Try \""
+      ],
+      "waitMillis": 2400
+     },
+     "strategy": "pty_probe"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "Claude Code",
+   "id": "claude_code",
+   "installRecipes": [
+    {
+     "channel": "native_script",
+     "displayCommand": "curl -fsSL https://claude.ai/install.sh | bash",
+     "scriptURL": "https://claude.ai/install.sh",
+     "shell": "bash"
+    },
+    {
+     "channel": "brew_cask",
+     "displayCommand": "brew install --cask claude-code",
+     "packageName": "claude-code"
+    },
+    {
+     "channel": "npm",
+     "displayCommand": "npm install -g @anthropic-ai/claude-code",
+     "packageName": "@anthropic-ai/claude-code"
+    }
+   ],
+   "logoKey": "claude_code",
+   "maker": "Anthropic",
+   "npmPackageName": "@anthropic-ai/claude-code",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "codex"
+   ],
+   "brewIsCask": false,
+   "brewPackageName": "codex",
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "args": [
+       "login",
+       "status"
+      ],
+      "type": "command_exit_zero",
+      "unauthenticatedPattern": "not logged in|logged out"
+     },
+     {
+      "path": "~/.codex/auth.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [
+      "login"
+     ],
+     "displayCommand": "codex login",
+     "hintZH": "按终端指引完成 ChatGPT / OpenAI 登录",
+     "mode": "interactive_terminal"
+    },
+    "nativeUpgradeArgs": [
+     "update"
+    ],
+    "relaySpec": {
+     "baseArgs": [
+      "exec",
+      "--json"
+     ],
+     "helpProbeSubcommand": "exec",
+     "modelFlag": "--model",
+     "optionalFlags": [],
+     "permissionModeArgs": {
+      "accept-edits": [
+       "--full-auto"
+      ],
+      "ask": [
+       "--sandbox",
+       "read-only"
+      ],
+      "auto": [
+       "--dangerously-bypass-approvals-and-sandbox"
+      ],
+      "plan": [
+       "--sandbox",
+       "read-only"
+      ]
+     },
+     "promptStyle": "double_dash",
+     "requiredHelpTokens": [
+      "exec",
+      "--json"
+     ],
+     "resumeStyle": "subcommand",
+     "resumeToken": "resume",
+     "tier": "oneshot_stream_json"
+    },
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptStyle": "double_dash"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [
+      "passive_only"
+     ],
+     "ptyProbe": {
+      "cooldownSeconds": 900,
+      "launchArgs": [],
+      "patterns": [
+       {
+        "label": "Weekly",
+        "regex": "(?:\\bweekly\\b|\\b7-?day\\b|周限额|周配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Weekly"
+       },
+       {
+        "label": "5h",
+        "regex": "(?:\\b5-?h(?:our)?\\b|\\bcurrent\\s+session\\b|\\bsession\\s+limit\\b|5小时)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "5h"
+       },
+       {
+        "label": "Daily",
+        "regex": "(?:\\bdaily\\b|\\b24-?h\\b|日限额|日配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Daily"
+       }
+      ],
+      "probeCommand": "/status",
+      "readyPatterns": [
+       ">",
+       "codex",
+       "›"
+      ],
+      "waitMillis": 2200
+     },
+     "strategy": "pty_probe"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "Codex CLI",
+   "id": "codex",
+   "installRecipes": [
+    {
+     "channel": "native_script",
+     "displayCommand": "curl -fsSL https://chatgpt.com/codex/install.sh | sh",
+     "scriptURL": "https://chatgpt.com/codex/install.sh",
+     "shell": "sh"
+    },
+    {
+     "channel": "brew_cask",
+     "displayCommand": "brew install --cask codex",
+     "packageName": "codex"
+    },
+    {
+     "channel": "npm",
+     "displayCommand": "npm install -g @openai/codex",
+     "packageName": "@openai/codex"
+    }
+   ],
+   "logoKey": "codex",
+   "maker": "OpenAI",
+   "npmPackageName": "@openai/codex",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "devin"
+   ],
+   "brewIsCask": true,
+   "brewPackageName": "devin-cli",
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "args": [
+       "auth",
+       "status"
+      ],
+      "type": "command_exit_zero",
+      "unauthenticatedPattern": "not authenticated|not logged in|expired"
+     },
+     {
+      "path": "~/.local/share/devin/credentials.toml",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [
+      "auth",
+      "login"
+     ],
+     "displayCommand": "devin auth login",
+     "hintZH": "浏览器完成 Devin 账号 OAuth 登录后自动解锁 0-ACU 探针",
+     "mode": "interactive_terminal"
+    },
+    "nativeUpgradeArgs": [
+     "update"
+    ],
+    "relaySpec": {
+     "baseArgs": [
+      "acp"
+     ],
+     "helpProbeSubcommand": "acp",
+     "modelFlag": "--model",
+     "optionalFlags": [],
+     "permissionModeArgs": {},
+     "requiredHelpTokens": [
+      "acp"
+     ],
+     "tier": "acp"
+    },
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptStyle": "double_dash"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [
+      "passive_only"
+     ],
+     "ptyProbe": {
+      "cooldownSeconds": 900,
+      "launchArgs": [],
+      "patterns": [
+       {
+        "label": "Weekly",
+        "regex": "\\b(?:weekly|week)\\b[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining|left|used)\\b",
+        "semantics": "auto",
+        "window": "Weekly"
+       },
+       {
+        "label": "Daily",
+        "regex": "\\b(?:daily|day)\\b[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining|left|used)\\b",
+        "semantics": "auto",
+        "window": "Daily"
+       },
+       {
+        "label": "ACU",
+        "regex": "\\b(?:acu|cycle|plan)\\b[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining|left|used)\\b",
+        "semantics": "auto",
+        "window": "Monthly"
+       }
+      ],
+      "probeCommand": "/usage",
+      "readyPatterns": [
+       ">",
+       "devin",
+       "›"
+      ],
+      "waitMillis": 2600
+     },
+     "strategy": "pty_probe"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "Devin CLI",
+   "id": "devin",
+   "installRecipes": [
+    {
+     "channel": "native_script",
+     "displayCommand": "curl -fsSL https://cli.devin.ai/install.sh | bash",
+     "scriptURL": "https://cli.devin.ai/install.sh",
+     "shell": "bash"
+    },
+    {
+     "channel": "brew_cask",
+     "displayCommand": "brew install --cask devin-cli",
+     "packageName": "devin-cli"
+    }
+   ],
+   "logoKey": "devin",
+   "maker": "Cognition",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "gemini"
+   ],
+   "brewIsCask": false,
+   "brewPackageName": "gemini-cli",
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "path": "~/.gemini/oauth_creds.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     },
+     {
+      "path": "~/.gemini/google_accounts.json",
+      "requiredPattern": "active|@",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [],
+     "displayCommand": "gemini",
+     "hintZH": "在终端中选择 Login with Google 完成认证",
+     "mode": "interactive_terminal"
+    },
+    "relaySpec": {
+     "baseArgs": [
+      "--output-format",
+      "stream-json"
+     ],
+     "modelFlag": "--model",
+     "optionalFlags": [],
+     "permissionModeArgs": {
+      "accept-edits": [
+       "--approval-mode",
+       "auto_edit"
+      ],
+      "auto": [
+       "--yolo"
+      ]
+     },
+     "promptFlag": "-p",
+     "promptStyle": "flag",
+     "requiredHelpTokens": [
+      "--output-format"
+     ],
+     "resumeStyle": "flag",
+     "resumeToken": "--resume",
+     "tier": "oneshot_stream_json"
+    },
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptFlag": "-i",
+     "promptStyle": "flag_separate"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [
+      "passive_only"
+     ],
+     "ptyProbe": {
+      "cooldownSeconds": 900,
+      "launchArgs": [],
+      "patterns": [
+       {
+        "label": "Weekly",
+        "regex": "(?:\\bweekly\\b|\\b7-?day\\b|周限额|周配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Weekly"
+       },
+       {
+        "label": "5h",
+        "regex": "(?:\\b5-?h(?:our)?\\b|\\bcurrent\\s+session\\b|\\bsession\\s+limit\\b|5小时)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "5h"
+       },
+       {
+        "label": "Daily",
+        "regex": "(?:\\bdaily\\b|\\b24-?h\\b|日限额|日配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Daily"
+       }
+      ],
+      "probeCommand": "/stats",
+      "readyPatterns": [
+       ">",
+       "gemini",
+       "Type your message"
+      ],
+      "waitMillis": 2400
+     },
+     "strategy": "pty_probe"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "Gemini CLI",
+   "id": "gemini",
+   "installRecipes": [
+    {
+     "channel": "npm",
+     "displayCommand": "npm install -g @google/gemini-cli",
+     "packageName": "@google/gemini-cli"
+    },
+    {
+     "channel": "brew_formula",
+     "displayCommand": "brew install gemini-cli",
+     "packageName": "gemini-cli"
+    }
+   ],
+   "logoKey": "gemini",
+   "maker": "Google",
+   "npmPackageName": "@google/gemini-cli",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "opencode"
+   ],
+   "brewIsCask": false,
+   "brewPackageName": "anomalyco/tap/opencode-v2",
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "path": "~/.local/share/opencode/auth.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     },
+     {
+      "path": "~/.config/opencode/opencode.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [
+      "auth",
+      "login"
+     ],
+     "displayCommand": "opencode auth login",
+     "hintZH": "按终端提示绑定模型订阅账号",
+     "mode": "interactive_terminal"
+    },
+    "nativeUpgradeArgs": [
+     "upgrade"
+    ],
+    "relaySpec": {
+     "baseArgs": [
+      "acp"
+     ],
+     "helpProbeSubcommand": "acp",
+     "optionalFlags": [],
+     "permissionModeArgs": {},
+     "requiredHelpTokens": [
+      "acp"
+     ],
+     "tier": "acp"
+    },
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptFlag": "--prompt",
+     "promptStyle": "flag_separate"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [],
+     "strategy": "passive_only"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "OpenCode",
+   "id": "opencode",
+   "installRecipes": [
+    {
+     "channel": "native_script",
+     "displayCommand": "curl -fsSL https://opencode.ai/v2/install | bash",
+     "scriptURL": "https://opencode.ai/v2/install",
+     "shell": "bash"
+    },
+    {
+     "brewTap": "anomalyco/tap",
+     "channel": "brew_formula",
+     "displayCommand": "brew install anomalyco/tap/opencode-v2",
+     "packageName": "anomalyco/tap/opencode-v2"
+    },
+    {
+     "channel": "npm",
+     "displayCommand": "npm install -g @opencode/cli",
+     "packageName": "@opencode/cli"
+    }
+   ],
+   "logoKey": "opencode",
+   "maker": "Anomaly",
+   "npmPackageName": "@opencode/cli",
+   "versionProfiles": []
+  },
+  {
+   "appBundlePath": "/Applications/Cursor.app",
+   "binaries": [
+    "cursor"
+   ],
+   "brewIsCask": true,
+   "brewPackageName": "cursor",
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "path": "~/Library/Application Support/Cursor/User/globalStorage",
+      "type": "directory_non_empty"
+     },
+     {
+      "path": "/Applications/Cursor.app",
+      "type": "app_bundle"
+     }
+    ],
+    "loginSpec": {
+     "args": [],
+     "displayCommand": "open -a Cursor",
+     "hintZH": "打开 Cursor 桌面应用完成账号登录",
+     "mode": "open_app"
+    },
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptStyle": "none"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [],
+     "strategy": "app_managed"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "Cursor",
+   "id": "cursor",
+   "installRecipes": [
+    {
+     "channel": "brew_cask",
+     "displayCommand": "brew install --cask cursor",
+     "packageName": "cursor"
+    }
+   ],
+   "logoKey": "cursor",
+   "maker": "Anysphere",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "qwen"
+   ],
+   "brewIsCask": false,
+   "brewPackageName": "qwen-code",
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "path": "~/.qwen/oauth_creds.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     },
+     {
+      "path": "~/.qwen/settings.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [],
+     "displayCommand": "qwen  # /auth",
+     "hintZH": "进入终端后输入 /auth 完成通义 OAuth 登录",
+     "mode": "interactive_terminal"
+    },
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptFlag": "-i",
+     "promptStyle": "flag_separate"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [
+      "passive_only"
+     ],
+     "ptyProbe": {
+      "cooldownSeconds": 900,
+      "launchArgs": [],
+      "patterns": [
+       {
+        "label": "Weekly",
+        "regex": "(?:\\bweekly\\b|\\b7-?day\\b|周限额|周配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Weekly"
+       },
+       {
+        "label": "5h",
+        "regex": "(?:\\b5-?h(?:our)?\\b|\\bcurrent\\s+session\\b|\\bsession\\s+limit\\b|5小时)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "5h"
+       },
+       {
+        "label": "Daily",
+        "regex": "(?:\\bdaily\\b|\\b24-?h\\b|日限额|日配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Daily"
+       }
+      ],
+      "probeCommand": "/stats",
+      "readyPatterns": [
+       ">",
+       "qwen",
+       "Type your message"
+      ],
+      "waitMillis": 2400
+     },
+     "strategy": "pty_probe"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "Qwen Code",
+   "id": "qwen",
+   "installRecipes": [
+    {
+     "channel": "native_script",
+     "displayCommand": "curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.sh | bash",
+     "scriptURL": "https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.sh",
+     "shell": "bash"
+    },
+    {
+     "channel": "brew_formula",
+     "displayCommand": "brew install qwen-code",
+     "packageName": "qwen-code"
+    },
+    {
+     "channel": "npm",
+     "displayCommand": "npm install -g @qwen-code/qwen-code@latest",
+     "packageName": "@qwen-code/qwen-code"
+    }
+   ],
+   "logoKey": "qwen",
+   "maker": "阿里通义",
+   "npmPackageName": "@qwen-code/qwen-code",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "kimi"
+   ],
+   "brewIsCask": false,
+   "brewPackageName": "kimi-code",
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "path": "~/.kimi/credentials.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     },
+     {
+      "path": "~/.kimi/config.toml",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [],
+     "displayCommand": "kimi  # /login",
+     "hintZH": "进入终端后输入 /login 完成 Kimi 账号登录",
+     "mode": "interactive_terminal"
+    },
+    "nativeUpgradeArgs": [
+     "update"
+    ],
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptStyle": "double_dash"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [
+      "passive_only"
+     ],
+     "ptyProbe": {
+      "cooldownSeconds": 900,
+      "launchArgs": [],
+      "patterns": [
+       {
+        "label": "Weekly",
+        "regex": "(?:\\bweekly\\b|\\b7-?day\\b|周限额|周配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Weekly"
+       },
+       {
+        "label": "5h",
+        "regex": "(?:\\b5-?h(?:our)?\\b|\\bcurrent\\s+session\\b|\\bsession\\s+limit\\b|5小时)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "5h"
+       },
+       {
+        "label": "Daily",
+        "regex": "(?:\\bdaily\\b|\\b24-?h\\b|日限额|日配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Daily"
+       }
+      ],
+      "probeCommand": "/usage",
+      "readyPatterns": [
+       ">",
+       "kimi",
+       "›"
+      ],
+      "waitMillis": 2400
+     },
+     "strategy": "pty_probe"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "Kimi Code",
+   "id": "kimi",
+   "installRecipes": [
+    {
+     "channel": "native_script",
+     "displayCommand": "curl -fsSL https://code.kimi.ai/kimi-code/install.sh | bash",
+     "scriptURL": "https://code.kimi.ai/kimi-code/install.sh",
+     "shell": "bash"
+    },
+    {
+     "channel": "brew_formula",
+     "displayCommand": "brew install kimi-code",
+     "packageName": "kimi-code"
+    },
+    {
+     "channel": "npm",
+     "displayCommand": "npm install -g @moonshot-ai/kimi-code",
+     "packageName": "@moonshot-ai/kimi-code"
+    }
+   ],
+   "logoKey": "kimi",
+   "maker": "月之暗面",
+   "npmPackageName": "@moonshot-ai/kimi-code",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "qoder",
+    "qodercli"
+   ],
+   "brewIsCask": false,
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "path": "~/.qoder/auth.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     },
+     {
+      "path": "~/.qoder/credentials.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [
+      "login"
+     ],
+     "displayCommand": "qoder login",
+     "hintZH": "按浏览器提示完成 Qoder 账号登录",
+     "mode": "interactive_terminal"
+    },
+    "nativeUpgradeArgs": [
+     "update"
+    ],
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptStyle": "double_dash"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [
+      "passive_only"
+     ],
+     "ptyProbe": {
+      "cooldownSeconds": 900,
+      "launchArgs": [],
+      "patterns": [
+       {
+        "label": "Weekly",
+        "regex": "(?:\\bweekly\\b|\\b7-?day\\b|周限额|周配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Weekly"
+       },
+       {
+        "label": "5h",
+        "regex": "(?:\\b5-?h(?:our)?\\b|\\bcurrent\\s+session\\b|\\bsession\\s+limit\\b|5小时)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "5h"
+       },
+       {
+        "label": "Daily",
+        "regex": "(?:\\bdaily\\b|\\b24-?h\\b|日限额|日配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Daily"
+       }
+      ],
+      "probeCommand": "/usage",
+      "readyPatterns": [
+       ">",
+       "qoder",
+       "›"
+      ],
+      "waitMillis": 2400
+     },
+     "strategy": "pty_probe"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "Qoder CLI",
+   "id": "qoder",
+   "installRecipes": [
+    {
+     "channel": "native_script",
+     "displayCommand": "curl -fsSL https://qoder.com/install | bash",
+     "scriptURL": "https://qoder.com/install",
+     "shell": "bash"
+    },
+    {
+     "channel": "npm",
+     "displayCommand": "npm install -g @qoder-ai/qodercli",
+     "packageName": "@qoder-ai/qodercli"
+    }
+   ],
+   "logoKey": "qoder",
+   "maker": "阿里 Qoder",
+   "npmPackageName": "@qoder-ai/qodercli",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "codebuddy"
+   ],
+   "brewIsCask": false,
+   "brewPackageName": "codebuddy-code",
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "path": "~/.codebuddy/auth.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     },
+     {
+      "path": "~/.codebuddy/config.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [],
+     "displayCommand": "codebuddy  # /login",
+     "hintZH": "进入终端后输入 /login 支持微信 / GitHub / Google 登录",
+     "mode": "interactive_terminal"
+    },
+    "nativeUpgradeArgs": [
+     "update"
+    ],
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptStyle": "double_dash"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [
+      "passive_only"
+     ],
+     "ptyProbe": {
+      "cooldownSeconds": 900,
+      "launchArgs": [],
+      "patterns": [
+       {
+        "label": "Weekly",
+        "regex": "(?:\\bweekly\\b|\\b7-?day\\b|周限额|周配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Weekly"
+       },
+       {
+        "label": "5h",
+        "regex": "(?:\\b5-?h(?:our)?\\b|\\bcurrent\\s+session\\b|\\bsession\\s+limit\\b|5小时)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "5h"
+       },
+       {
+        "label": "Daily",
+        "regex": "(?:\\bdaily\\b|\\b24-?h\\b|日限额|日配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Daily"
+       }
+      ],
+      "probeCommand": "/status",
+      "readyPatterns": [
+       ">",
+       "codebuddy",
+       "›"
+      ],
+      "waitMillis": 2400
+     },
+     "strategy": "pty_probe"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "CodeBuddy",
+   "id": "codebuddy",
+   "installRecipes": [
+    {
+     "channel": "native_script",
+     "displayCommand": "curl -fsSL https://copilot.tencent.com/cli/install.sh | bash",
+     "scriptURL": "https://copilot.tencent.com/cli/install.sh",
+     "shell": "bash"
+    },
+    {
+     "brewTap": "Tencent-CodeBuddy/tap",
+     "channel": "brew_formula",
+     "displayCommand": "brew install Tencent-CodeBuddy/tap/codebuddy-code",
+     "packageName": "codebuddy-code"
+    },
+    {
+     "channel": "npm",
+     "displayCommand": "npm install -g @tencent-ai/codebuddy-code",
+     "packageName": "@tencent-ai/codebuddy-code"
+    }
+   ],
+   "logoKey": "codebuddy",
+   "maker": "腾讯云",
+   "npmPackageName": "@tencent-ai/codebuddy-code",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "iflow"
+   ],
+   "brewIsCask": false,
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "path": "~/.iflow/oauth_creds.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     },
+     {
+      "path": "~/.iflow/settings.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [],
+     "displayCommand": "iflow  # /auth",
+     "hintZH": "进入终端后输入 /auth 完成心流账号登录",
+     "mode": "interactive_terminal"
+    },
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptFlag": "-i",
+     "promptStyle": "flag_separate"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [
+      "passive_only"
+     ],
+     "ptyProbe": {
+      "cooldownSeconds": 900,
+      "launchArgs": [],
+      "patterns": [
+       {
+        "label": "Weekly",
+        "regex": "(?:\\bweekly\\b|\\b7-?day\\b|周限额|周配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Weekly"
+       },
+       {
+        "label": "5h",
+        "regex": "(?:\\b5-?h(?:our)?\\b|\\bcurrent\\s+session\\b|\\bsession\\s+limit\\b|5小时)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "5h"
+       },
+       {
+        "label": "Daily",
+        "regex": "(?:\\bdaily\\b|\\b24-?h\\b|日限额|日配额)[^\\n]{0,80}?(\\d+(?:\\.\\d+)?)%\\s*(remaining\\b|left\\b|used\\b|剩余|已用)",
+        "semantics": "auto",
+        "window": "Daily"
+       }
+      ],
+      "probeCommand": "/stats",
+      "readyPatterns": [
+       ">",
+       "iflow",
+       "›"
+      ],
+      "waitMillis": 2400
+     },
+     "strategy": "pty_probe"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "iFlow CLI",
+   "id": "iflow",
+   "installRecipes": [
+    {
+     "channel": "native_script",
+     "displayCommand": "curl -fsSL https://cloud.iflow.cn/iflow-cli/install.sh | bash",
+     "scriptURL": "https://cloud.iflow.cn/iflow-cli/install.sh",
+     "shell": "bash"
+    },
+    {
+     "channel": "npm",
+     "displayCommand": "npm install -g @iflow-ai/iflow-cli",
+     "packageName": "@iflow-ai/iflow-cli"
+    }
+   ],
+   "logoKey": "iflow",
+   "maker": "心流",
+   "npmPackageName": "@iflow-ai/iflow-cli",
+   "versionProfiles": []
+  },
+  {
+   "binaries": [
+    "comatecli",
+    "comate"
+   ],
+   "brewIsCask": false,
+   "defaultProfile": {
+    "authChecks": [
+     {
+      "path": "~/.comate/auth.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     },
+     {
+      "path": "~/.comate/config.json",
+      "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
+      "type": "file_non_empty"
+     }
+    ],
+    "loginSpec": {
+     "args": [],
+     "displayCommand": "comatecli",
+     "hintZH": "按终端引导完成百度文心快码登录",
+     "mode": "interactive_terminal"
+    },
+    "sessionSpec": {
+     "interactiveArgs": [],
+     "promptStyle": "double_dash"
+    },
+    "source": "bundled",
+    "usageSpec": {
+     "fallbacks": [],
+     "strategy": "passive_only"
+    },
+    "versionArgs": [
+     "--version"
+    ],
+    "versionConstraint": "*"
+   },
+   "displayName": "Comate CLI",
+   "id": "comate",
+   "installRecipes": [
+    {
+     "channel": "npm",
+     "displayCommand": "npm install -g @comate/comatecli",
+     "packageName": "@comate/comatecli"
+    }
+   ],
+   "logoKey": "comate",
+   "maker": "百度文心快码",
+   "npmPackageName": "@comate/comatecli",
+   "versionProfiles": []
+  }
+ ]
+}

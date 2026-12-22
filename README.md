@@ -13,6 +13,7 @@ Published with GitHub Pages:
 | Feed | Contents |
 | --- | --- |
 | `price-catalog` | Subscription plans and monthly prices, API token prices per model, quota pool layout used by the 比价 (price comparison) tab |
+| `harness-registry` | Declarative CLI command, auth probe, usage parser, and structured relay mappings for official AI coding harnesses used by the Harness tab and `tide` CLI |
 
 ## Trust model
 
@@ -34,7 +35,7 @@ environment for the daily job.
 | Workflow | When | What |
 | --- | --- | --- |
 | `pages.yml` | pushes to `main` that touch feeds, keys or the build tools | verifies all signatures, publishes the site, then runs `daily.yml` to stamp it |
-| `daily.yml` | daily 03:17 UTC | compares API prices with LiteLLM's public price file; on a change or a new model, signs the proposal on branch `auto/price-catalog` and opens a PR (merging it = approval; if the organisation forbids Actions PRs, an issue with a one-click compare link instead). The branch is never overwritten once someone else commits to it. Otherwise re-stamps `checkedAt` on the published feed and re-signs it. Stops re-stamping if the check fails (including a tracked model disappearing from LiteLLM) or a proposal has waited more than 7 days |
+| `daily.yml` | daily 03:17 UTC | compares API prices with LiteLLM's public price file; on a change or a new model, signs the proposal on branch `auto/price-catalog` and opens a PR (merging it = approval; if the organisation forbids Actions PRs, an issue with a one-click compare link instead). The branch is never overwritten once someone else commits to it. Otherwise re-stamps `checkedAt` on `price-catalog` and re-signs it (`harness-registry` keeps its committed `checkedAt`). Stops re-stamping if the check fails (including a tracked model disappearing from LiteLLM) or a proposal has waited more than 7 days |
 | `plans.yml` | Mondays | checks that each plan's price still appears on its vendor page; opens an issue when one disappears or the page becomes unreachable (plan prices are only edited by hand). Plans that were never found on their page (JavaScript-rendered or blocked pages) are listed in each alert but cannot alert on their own |
 
 Signing in CI uses the `TIDELOCK_FEED_KEY_K1` secret of the `feed-signing` environment (main branch only).
