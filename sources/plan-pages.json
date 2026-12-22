@@ -6,9 +6,9 @@
  "codex.pro100": "found",
  "codex.pro200": "found",
  "codex.pro500": "missing",
- "agy.pro": "missing",
- "agy.ultra5": "missing",
- "agy.ultra20": "missing",
+ "agy.pro": "found",
+ "agy.ultra5": "found",
+ "agy.ultra20": "found",
  "devin.pro": "found",
  "devin.max": "found"
 }
