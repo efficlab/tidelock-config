@@ -1,0 +1,1332 @@
+{
+ "schema": 1,
+ "version": "2026-12-22.2",
+ "keyId": "k1",
+ "generatedAt": "2026-12-22T00:00:00Z",
+ "checkedAt": "2026-12-22T00:00:00Z",
+ "plans": [
+  {
+   "id": "claude.pro",
+   "harness": "claude_code",
+   "name": "Pro",
+   "priceUsd": 20,
+   "source": "https://claude.com/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude.max",
+   "harness": "claude_code",
+   "name": "Max",
+   "priceUsd": 100,
+   "source": "https://claude.com/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude.ultra",
+   "harness": "claude_code",
+   "name": "Ultra",
+   "priceUsd": 200,
+   "source": "https://claude.com/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "codex.plus",
+   "harness": "codex",
+   "name": "Plus",
+   "priceUsd": 20,
+   "detect": {
+    "codexPlanType": "plus"
+   },
+   "source": "https://chatgpt.com/codex/pricing/",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "codex.pro100",
+   "harness": "codex",
+   "name": "Pro $100",
+   "priceUsd": 100,
+   "detect": {
+    "codexPlanType": "pro"
+   },
+   "source": "https://chatgpt.com/codex/pricing/",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "codex.pro200",
+   "harness": "codex",
+   "name": "Pro $200",
+   "priceUsd": 200,
+   "detect": {
+    "codexPlanType": "pro"
+   },
+   "source": "https://chatgpt.com/codex/pricing/",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "codex.pro500",
+   "harness": "codex",
+   "name": "Pro $500",
+   "priceUsd": 500,
+   "detect": {
+    "codexPlanType": "pro"
+   },
+   "source": "https://chatgpt.com/codex/pricing/",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "agy.pro",
+   "harness": "agy",
+   "name": "AI Pro",
+   "priceUsd": 19.99,
+   "source": "https://one.google.com/about/plans",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "agy.ultra5",
+   "harness": "agy",
+   "name": "AI Ultra 5x",
+   "priceUsd": 99.99,
+   "source": "https://one.google.com/about/plans",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "agy.ultra20",
+   "harness": "agy",
+   "name": "AI Ultra 20x",
+   "priceUsd": 199.99,
+   "source": "https://one.google.com/about/plans",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "devin.pro",
+   "harness": "devin",
+   "name": "Pro",
+   "priceUsd": 20,
+   "source": "https://devin.ai/pricing",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "devin.max",
+   "harness": "devin",
+   "name": "Max",
+   "priceUsd": 200,
+   "source": "https://devin.ai/pricing",
+   "checkedAt": "2026-12-22"
+  }
+ ],
+ "models": [
+  {
+   "id": "claude-fable-5-2",
+   "name": "Claude Fable 5.2",
+   "maker": "Anthropic",
+   "match": [
+    "claude-fable-5-2"
+   ],
+   "usdPerMTok": {
+    "input": 8,
+    "output": 40,
+    "cacheRead": 0.2,
+    "cacheWrite": 10,
+    "cacheWriteExtended": 16
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-opus-5-6",
+   "name": "Claude Opus 5.6",
+   "maker": "Anthropic",
+   "match": [
+    "claude-opus-5-6"
+   ],
+   "usdPerMTok": {
+    "input": 4,
+    "output": 20,
+    "cacheRead": 0.2,
+    "cacheWrite": 5,
+    "cacheWriteExtended": 8
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "maker": "Anthropic",
+   "match": [
+    "claude-opus-5-5"
+   ],
+   "usdPerMTok": {
+    "input": 4,
+    "output": 20,
+    "cacheRead": 0.2,
+    "cacheWrite": 5,
+    "cacheWriteExtended": 8
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "maker": "Anthropic",
+   "match": [
+    "claude-sonnet-5-5"
+   ],
+   "usdPerMTok": {
+    "input": 2,
+    "output": 10,
+    "cacheRead": 0.1,
+    "cacheWrite": 2.5,
+    "cacheWriteExtended": 4
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "name": "Claude Haiku 5.5",
+   "maker": "Anthropic",
+   "match": [
+    "claude-haiku-5-5"
+   ],
+   "usdPerMTok": {
+    "input": 0.1,
+    "output": 0.5,
+    "cacheRead": 0.01,
+    "cacheWrite": 0.125,
+    "cacheWriteExtended": 0.2
+   },
+   "longContext": {
+    "thresholdTokens": 100000,
+    "usdPerMTok": {
+     "input": 0.5,
+     "output": 2.5,
+     "cacheRead": 0.05,
+     "cacheWrite": 0.625,
+     "cacheWriteExtended": 1
+    }
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-opus-5",
+   "name": "Claude Opus 5",
+   "maker": "Anthropic",
+   "match": [
+    "claude-opus-5"
+   ],
+   "usdPerMTok": {
+    "input": 5,
+    "output": 25,
+    "cacheRead": 0.5,
+    "cacheWrite": 6.25,
+    "cacheWriteExtended": 10
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-opus-4-8",
+   "name": "Claude Opus 4.8",
+   "maker": "Anthropic",
+   "match": [
+    "claude-opus-4-8"
+   ],
+   "usdPerMTok": {
+    "input": 5,
+    "output": 25,
+    "cacheRead": 0.5,
+    "cacheWrite": 6.25,
+    "cacheWriteExtended": 10
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-opus-4-7",
+   "name": "Claude Opus 4.7",
+   "maker": "Anthropic",
+   "match": [
+    "claude-opus-4-7"
+   ],
+   "usdPerMTok": {
+    "input": 5,
+    "output": 25,
+    "cacheRead": 0.5,
+    "cacheWrite": 6.25,
+    "cacheWriteExtended": 10
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-opus-4-6",
+   "name": "Claude Opus 4.6",
+   "maker": "Anthropic",
+   "match": [
+    "claude-opus-4-6"
+   ],
+   "usdPerMTok": {
+    "input": 5,
+    "output": 25,
+    "cacheRead": 0.5,
+    "cacheWrite": 6.25,
+    "cacheWriteExtended": 10
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-opus-4-5",
+   "name": "Claude Opus 4.5",
+   "maker": "Anthropic",
+   "match": [
+    "claude-opus-4-5"
+   ],
+   "usdPerMTok": {
+    "input": 5,
+    "output": 25,
+    "cacheRead": 0.5,
+    "cacheWrite": 6.25,
+    "cacheWriteExtended": 10
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-opus-4-1",
+   "name": "Claude Opus 4.1",
+   "maker": "Anthropic",
+   "match": [
+    "claude-opus-4-1"
+   ],
+   "usdPerMTok": {
+    "input": 15,
+    "output": 75,
+    "cacheRead": 1.5,
+    "cacheWrite": 18.75,
+    "cacheWriteExtended": 30
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-opus-4",
+   "name": "Claude Opus 4",
+   "maker": "Anthropic",
+   "match": [
+    "claude-opus-4"
+   ],
+   "usdPerMTok": {
+    "input": 15,
+    "output": 75,
+    "cacheRead": 1.5,
+    "cacheWrite": 18.75,
+    "cacheWriteExtended": 30
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-sonnet-5",
+   "name": "Claude Sonnet 5",
+   "maker": "Anthropic",
+   "match": [
+    "claude-sonnet-5"
+   ],
+   "usdPerMTok": {
+    "input": 2,
+    "output": 10,
+    "cacheRead": 0.2,
+    "cacheWrite": 2.5,
+    "cacheWriteExtended": 4
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-sonnet-4-6",
+   "name": "Claude Sonnet 4.6",
+   "maker": "Anthropic",
+   "match": [
+    "claude-sonnet-4-6"
+   ],
+   "usdPerMTok": {
+    "input": 3,
+    "output": 15,
+    "cacheRead": 0.3,
+    "cacheWrite": 3.75,
+    "cacheWriteExtended": 6
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-sonnet-4-5",
+   "name": "Claude Sonnet 4.5",
+   "maker": "Anthropic",
+   "match": [
+    "claude-sonnet-4-5"
+   ],
+   "usdPerMTok": {
+    "input": 3,
+    "output": 15,
+    "cacheRead": 0.3,
+    "cacheWrite": 3.75,
+    "cacheWriteExtended": 6
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-sonnet-4",
+   "name": "Claude Sonnet 4",
+   "maker": "Anthropic",
+   "match": [
+    "claude-sonnet-4"
+   ],
+   "usdPerMTok": {
+    "input": 3,
+    "output": 15,
+    "cacheRead": 0.3,
+    "cacheWrite": 3.75,
+    "cacheWriteExtended": 6
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "claude-haiku-4-5",
+   "name": "Claude Haiku 4.5",
+   "maker": "Anthropic",
+   "match": [
+    "claude-haiku-4-5"
+   ],
+   "usdPerMTok": {
+    "input": 1,
+    "output": 5,
+    "cacheRead": 0.1,
+    "cacheWrite": 1.25,
+    "cacheWriteExtended": 2
+   },
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-6.3-astra",
+   "name": "GPT-6.3 Astra",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-6.3-astra"
+   ],
+   "usdPerMTok": {
+    "input": 8,
+    "output": 40,
+    "cacheRead": 0.4,
+    "cacheWrite": 10,
+    "cacheWriteExtended": 20
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 16,
+     "output": 60,
+     "cacheRead": 0.8,
+     "cacheWrite": 20,
+     "cacheWriteExtended": 40
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-6.2-astra",
+   "name": "GPT-6.2 Astra",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-6.2-astra"
+   ],
+   "usdPerMTok": {
+    "input": 8,
+    "output": 40,
+    "cacheRead": 0.4,
+    "cacheWrite": 10,
+    "cacheWriteExtended": 20
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 16,
+     "output": 60,
+     "cacheRead": 0.8,
+     "cacheWrite": 20,
+     "cacheWriteExtended": 40
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-6-astra",
+   "name": "GPT-6 Astra",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-6-astra"
+   ],
+   "usdPerMTok": {
+    "input": 10,
+    "output": 50,
+    "cacheRead": 1,
+    "cacheWrite": 12.5,
+    "cacheWriteExtended": 25
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 20,
+     "output": 75,
+     "cacheRead": 2,
+     "cacheWrite": 25,
+     "cacheWriteExtended": 50
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-6.2-sol",
+   "name": "GPT-6.2 Sol",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-6.2-sol"
+   ],
+   "usdPerMTok": {
+    "input": 2,
+    "output": 10,
+    "cacheRead": 0.1,
+    "cacheWrite": 2.5,
+    "cacheWriteExtended": 5
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 4,
+     "output": 15,
+     "cacheRead": 0.2,
+     "cacheWrite": 5,
+     "cacheWriteExtended": 10
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-6.1-sol",
+   "name": "GPT-6.1 Sol",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-6.1-sol"
+   ],
+   "usdPerMTok": {
+    "input": 2,
+    "output": 10,
+    "cacheRead": 0.1,
+    "cacheWrite": 2.5,
+    "cacheWriteExtended": 5
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 4,
+     "output": 15,
+     "cacheRead": 0.2,
+     "cacheWrite": 5,
+     "cacheWriteExtended": 10
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-6-sol",
+   "name": "GPT-6 Sol",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-6-sol"
+   ],
+   "usdPerMTok": {
+    "input": 2,
+    "output": 10,
+    "cacheRead": 0.2,
+    "cacheWrite": 2.5,
+    "cacheWriteExtended": 5
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 4,
+     "output": 15,
+     "cacheRead": 0.4,
+     "cacheWrite": 5,
+     "cacheWriteExtended": 10
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-6.1-terra",
+   "name": "GPT-6.1 Terra",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-6.1-terra"
+   ],
+   "usdPerMTok": {
+    "input": 1,
+    "output": 5,
+    "cacheRead": 0.05,
+    "cacheWrite": 1.25,
+    "cacheWriteExtended": 2.5
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 2,
+     "output": 7.5,
+     "cacheRead": 0.1,
+     "cacheWrite": 2.5,
+     "cacheWriteExtended": 5
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-6-luna"
+   ],
+   "usdPerMTok": {
+    "input": 0.1,
+    "output": 0.5,
+    "cacheRead": 0.01,
+    "cacheWrite": 0.125,
+    "cacheWriteExtended": 0.25
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 0.2,
+     "output": 0.75,
+     "cacheRead": 0.02,
+     "cacheWrite": 0.25,
+     "cacheWriteExtended": 0.5
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-5.6-sol",
+   "name": "GPT-5.6 Sol",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-5.6-sol"
+   ],
+   "usdPerMTok": {
+    "input": 5,
+    "output": 30,
+    "cacheRead": 0.5,
+    "cacheWrite": 6.25,
+    "cacheWriteExtended": 12.5
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 10,
+     "output": 45,
+     "cacheRead": 1,
+     "cacheWrite": 12.5,
+     "cacheWriteExtended": 25
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-5.6-terra",
+   "name": "GPT-5.6 Terra",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-5.6-terra"
+   ],
+   "usdPerMTok": {
+    "input": 2,
+    "output": 12,
+    "cacheRead": 0.2,
+    "cacheWrite": 2.5,
+    "cacheWriteExtended": 5
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 4,
+     "output": 18,
+     "cacheRead": 0.4,
+     "cacheWrite": 5,
+     "cacheWriteExtended": 10
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-5.6-luna",
+   "name": "GPT-5.6 Luna",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-5.6-luna"
+   ],
+   "usdPerMTok": {
+    "input": 0.2,
+    "output": 1.2,
+    "cacheRead": 0.02,
+    "cacheWrite": 0.25,
+    "cacheWriteExtended": 0.5
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 0.4,
+     "output": 1.8,
+     "cacheRead": 0.04,
+     "cacheWrite": 0.5,
+     "cacheWriteExtended": 1
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-5.5",
+   "name": "GPT-5.5",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-5.5"
+   ],
+   "usdPerMTok": {
+    "input": 5,
+    "output": 30,
+    "cacheRead": 0.5,
+    "cacheWrite": 5
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 10,
+     "output": 45,
+     "cacheRead": 1,
+     "cacheWrite": 10
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-5.4-mini",
+   "name": "GPT-5.4 mini",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-5.4-mini"
+   ],
+   "usdPerMTok": {
+    "input": 0.75,
+    "output": 4.5,
+    "cacheRead": 0.075,
+    "cacheWrite": 0.75
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-5.4",
+   "name": "GPT-5.4",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-5.4"
+   ],
+   "usdPerMTok": {
+    "input": 2.5,
+    "output": 15,
+    "cacheRead": 0.25,
+    "cacheWrite": 2.5
+   },
+   "longContext": {
+    "thresholdTokens": 272000,
+    "usdPerMTok": {
+     "input": 5,
+     "output": 22.5,
+     "cacheRead": 0.5,
+     "cacheWrite": 5
+    }
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-5.2",
+   "name": "GPT-5.2",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-5.2"
+   ],
+   "usdPerMTok": {
+    "input": 1.75,
+    "output": 14,
+    "cacheRead": 0.175,
+    "cacheWrite": 1.75
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-5.1",
+   "name": "GPT-5.1",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-5.1"
+   ],
+   "usdPerMTok": {
+    "input": 1.25,
+    "output": 10,
+    "cacheRead": 0.125,
+    "cacheWrite": 1.25
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gpt-5",
+   "name": "GPT-5",
+   "maker": "OpenAI",
+   "match": [
+    "gpt-5"
+   ],
+   "usdPerMTok": {
+    "input": 1.25,
+    "output": 10,
+    "cacheRead": 0.125,
+    "cacheWrite": 1.25
+   },
+   "source": "https://developers.openai.com/api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gemini-4-carbon",
+   "name": "Gemini Carbon",
+   "maker": "Google",
+   "match": [
+    "gemini-4-carbon"
+   ],
+   "usdPerMTok": {
+    "input": 4,
+    "output": 20,
+    "cacheRead": 0.2,
+    "cacheWrite": 4
+   },
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gemini-4-neon",
+   "name": "Gemini Neon",
+   "maker": "Google",
+   "match": [
+    "gemini-4-neon"
+   ],
+   "usdPerMTok": {
+    "input": 3,
+    "output": 15,
+    "cacheRead": 0.15,
+    "cacheWrite": 3
+   },
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gemini-helium",
+   "name": "Gemini Helium",
+   "maker": "Google",
+   "match": [
+    "gemini-helium",
+    "gemini-4-helium"
+   ],
+   "usdPerMTok": {
+    "input": 1.5,
+    "output": 7.5,
+    "cacheRead": 0.075,
+    "cacheWrite": 1.5
+   },
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "name": "Gemini Hydrogen",
+   "maker": "Google",
+   "match": [
+    "gemini-4-hydrogen"
+   ],
+   "usdPerMTok": {
+    "input": 1.5,
+    "output": 7.5,
+    "cacheRead": 0.075,
+    "cacheWrite": 1.5
+   },
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gemini-3.8-flash",
+   "name": "Gemini 3.8 Flash",
+   "maker": "Google",
+   "match": [
+    "gemini-3.8-flash"
+   ],
+   "usdPerMTok": {
+    "input": 0.75,
+    "output": 3.75,
+    "cacheRead": 0.075,
+    "cacheWrite": 0.75
+   },
+   "schedule": [
+    {
+     "from": "2027-01-01T00:00:00Z",
+     "usdPerMTok": {
+      "input": 1.5,
+      "output": 7.5,
+      "cacheRead": 0.15,
+      "cacheWrite": 1.5
+     }
+    }
+   ],
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gemini-3.6-flash",
+   "name": "Gemini 3.6 Flash",
+   "maker": "Google",
+   "match": [
+    "gemini-3.6-flash"
+   ],
+   "usdPerMTok": {
+    "input": 0.75,
+    "output": 3.75,
+    "cacheRead": 0.075,
+    "cacheWrite": 0.75
+   },
+   "schedule": [
+    {
+     "from": "2027-01-01T00:00:00Z",
+     "usdPerMTok": {
+      "input": 1.5,
+      "output": 7.5,
+      "cacheRead": 0.15,
+      "cacheWrite": 1.5
+     }
+    }
+   ],
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gemini-3.1-pro",
+   "name": "Gemini 3.1 Pro",
+   "maker": "Google",
+   "match": [
+    "gemini-3.1-pro"
+   ],
+   "usdPerMTok": {
+    "input": 2,
+    "output": 12,
+    "cacheRead": 0.2,
+    "cacheWrite": 2
+   },
+   "longContext": {
+    "thresholdTokens": 200000,
+    "usdPerMTok": {
+     "input": 4,
+     "output": 18,
+     "cacheRead": 0.4,
+     "cacheWrite": 4
+    }
+   },
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gemini-3-pro",
+   "name": "Gemini 3 Pro",
+   "maker": "Google",
+   "match": [
+    "gemini-3-pro"
+   ],
+   "usdPerMTok": {
+    "input": 2,
+    "output": 12,
+    "cacheRead": 0.2,
+    "cacheWrite": 2
+   },
+   "longContext": {
+    "thresholdTokens": 200000,
+    "usdPerMTok": {
+     "input": 4,
+     "output": 18,
+     "cacheRead": 0.4,
+     "cacheWrite": 4
+    }
+   },
+   "note": "retired model; priced like Gemini 3.1 Pro",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "gemini-3-flash",
+   "name": "Gemini 3 Flash",
+   "maker": "Google",
+   "match": [
+    "gemini-3-flash"
+   ],
+   "usdPerMTok": {
+    "input": 0.5,
+    "output": 3,
+    "cacheRead": 0.05,
+    "cacheWrite": 0.5
+   },
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "swe-2-1",
+   "name": "SWE-2.1",
+   "maker": "Cognition",
+   "match": [
+    "swe-2-1",
+    "swe-2-1-low",
+    "swe-2-1-medium",
+    "swe-2-1-high",
+    "swe-2-1-xhigh",
+    "swe-2-1-max"
+   ],
+   "usdPerMTok": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0
+   },
+   "note": "Free in Devin (no public API price; Devin lists it as free)",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "swe-2-1-lightning",
+   "name": "SWE-2.1 Ultrafast",
+   "maker": "Cognition",
+   "match": [
+    "swe-2-1-lightning",
+    "swe-2-1-low-lightning",
+    "swe-2-1-medium-lightning",
+    "swe-2-1-high-lightning",
+    "swe-2-1-xhigh-lightning",
+    "swe-2-1-max-lightning"
+   ],
+   "usdPerMTok": {
+    "input": 5,
+    "output": 25,
+    "cacheRead": 0.5,
+    "cacheWrite": 5
+   },
+   "note": "Devin list price",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "swe-2-1-priority",
+   "name": "SWE-2.1 Priority",
+   "maker": "Cognition",
+   "match": [
+    "swe-2-1-priority",
+    "swe-2-1-low-priority",
+    "swe-2-1-medium-priority",
+    "swe-2-1-high-priority",
+    "swe-2-1-xhigh-priority",
+    "swe-2-1-max-priority"
+   ],
+   "usdPerMTok": {
+    "input": 0.5,
+    "output": 2.5,
+    "cacheRead": 0.05,
+    "cacheWrite": 0.5
+   },
+   "note": "Devin list price",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "swe-2",
+   "name": "SWE-2",
+   "maker": "Cognition",
+   "match": [
+    "swe-2-medium",
+    "swe-2-high",
+    "swe-2-max"
+   ],
+   "usdPerMTok": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0
+   },
+   "note": "Free in Devin (no public API price; Devin lists it as free)",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "swe-2-priority",
+   "name": "SWE-2 Priority",
+   "maker": "Cognition",
+   "match": [
+    "swe-2-medium-priority",
+    "swe-2-high-priority",
+    "swe-2-max-priority"
+   ],
+   "usdPerMTok": {
+    "input": 0.5,
+    "output": 2.5,
+    "cacheRead": 0.05,
+    "cacheWrite": 0.5
+   },
+   "note": "Devin list price",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "swe-2-lightning",
+   "name": "SWE-2 Ultrafast",
+   "maker": "Cognition",
+   "match": [
+    "swe-2-medium-lightning",
+    "swe-2-high-lightning",
+    "swe-2-max-lightning"
+   ],
+   "usdPerMTok": {
+    "input": 1,
+    "output": 5,
+    "cacheRead": 0.1,
+    "cacheWrite": 1
+   },
+   "note": "Devin list price",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "swe-2-flash",
+   "name": "SWE-2 Flash",
+   "maker": "Cognition",
+   "match": [
+    "swe-2-flash-medium",
+    "swe-2-flash-high",
+    "swe-2-flash-max"
+   ],
+   "usdPerMTok": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0
+   },
+   "note": "Free in Devin (no public API price; Devin lists it as free)",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "swe-2-flash-lightning",
+   "name": "SWE-2 Flash Ultrafast",
+   "maker": "Cognition",
+   "match": [
+    "swe-2-flash-medium-lightning",
+    "swe-2-flash-high-lightning",
+    "swe-2-flash-max-lightning"
+   ],
+   "usdPerMTok": {
+    "input": 1,
+    "output": 5,
+    "cacheRead": 0.1,
+    "cacheWrite": 1
+   },
+   "note": "Devin list price",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "swe-2-flash-priority",
+   "name": "SWE-2 Flash Priority",
+   "maker": "Cognition",
+   "match": [
+    "swe-2-flash-medium-priority",
+    "swe-2-flash-high-priority",
+    "swe-2-flash-max-priority"
+   ],
+   "usdPerMTok": {
+    "input": 0.1,
+    "output": 0.5,
+    "cacheRead": 0.01,
+    "cacheWrite": 0.1
+   },
+   "note": "Devin list price",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "swe-1-7",
+   "name": "SWE-1.7",
+   "maker": "Cognition",
+   "match": [
+    "swe-1-7"
+   ],
+   "usdPerMTok": {
+    "input": 0.5,
+    "output": 2.5,
+    "cacheRead": 0.2,
+    "cacheWrite": 0.5
+   },
+   "note": "Devin list price",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  },
+  {
+   "id": "swe-1-6",
+   "name": "SWE-1.6",
+   "maker": "Cognition",
+   "match": [
+    "swe-1-6"
+   ],
+   "usdPerMTok": {
+    "input": 0.5,
+    "output": 2.5,
+    "cacheRead": 0.2,
+    "cacheWrite": 0.5
+   },
+   "note": "Devin list price",
+   "source": "devin models (Devin CLI v3000.17.27)",
+   "checkedAt": "2026-12-22"
+  }
+ ],
+ "pools": [
+  {
+   "id": "claude.week",
+   "harness": "claude_code",
+   "label": "本周 · 全部模型",
+   "windowDays": 7,
+   "bucketMatch": [],
+   "bucketExclude": [
+    "fable"
+   ],
+   "models": [
+    "claude-*"
+   ],
+   "role": "primary"
+  },
+  {
+   "id": "claude.fable.week",
+   "harness": "claude_code",
+   "label": "本周 · Fable",
+   "windowDays": 7,
+   "bucketMatch": [
+    "fable"
+   ],
+   "bucketExclude": [],
+   "models": [
+    "claude-fable-*"
+   ],
+   "role": "cap"
+  },
+  {
+   "id": "codex.week",
+   "harness": "codex",
+   "label": "每周",
+   "windowDays": 7,
+   "bucketMatch": [
+    "codex "
+   ],
+   "bucketExclude": [],
+   "models": [
+    "gpt-*"
+   ],
+   "role": "primary"
+  },
+  {
+   "id": "agy.gemini.week",
+   "harness": "agy",
+   "label": "Gemini 组 · 每周",
+   "windowDays": 7,
+   "bucketMatch": [
+    "gemini models"
+   ],
+   "bucketExclude": [],
+   "models": [
+    "gemini-*"
+   ],
+   "role": "primary"
+  },
+  {
+   "id": "agy.3p.week",
+   "harness": "agy",
+   "label": "Claude / GPT 组 · 每周",
+   "windowDays": 7,
+   "bucketMatch": [
+    "claude and gpt"
+   ],
+   "bucketExclude": [],
+   "models": [
+    "claude-*",
+    "gpt-*"
+   ],
+   "role": "primary"
+  },
+  {
+   "id": "devin.week",
+   "harness": "devin",
+   "label": "每周",
+   "windowDays": 7,
+   "bucketMatch": [],
+   "bucketExclude": [],
+   "models": [
+    "claude-*",
+    "gpt-*",
+    "gemini-*",
+    "swe-*"
+   ],
+   "role": "primary"
+  },
+  {
+   "id": "devin.day",
+   "harness": "devin",
+   "label": "每日",
+   "windowDays": 1,
+   "bucketMatch": [],
+   "bucketExclude": [],
+   "models": [
+    "claude-*",
+    "gpt-*",
+    "gemini-*",
+    "swe-*"
+   ],
+   "role": "cap"
+  }
+ ]
+}
