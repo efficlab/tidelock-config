@@ -140,3 +140,70 @@ test('diffHarnessRegistries detects normal hotfix vs privilege-shrinkage fields 
   assert.deepEqual(d3.removedHarnesses, ['comate']);
   assert.equal(d3.needsAppRelease, true);
 });
+
+test('enforces effortSpec allowlist and fallbackModels validation rules', () => {
+  // Reject non-allowlisted effortConfigKey (e.g. sandbox_mode / approval_policy)
+  const badConfigKey = clone();
+  byId(badConfigKey, 'codex').defaultProfile.relaySpec.effortStyle = 'config_kv';
+  byId(badConfigKey, 'codex').defaultProfile.relaySpec.effortConfigKey = 'sandbox_mode';
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(badConfigKey), { trustedKeys }).ok, false);
+
+  // Reject dangerous or permission flags smuggled via effortFlag
+  const badEffortFlag = clone();
+  byId(badEffortFlag, 'claude_code').defaultProfile.relaySpec.effortStyle = 'flag';
+  byId(badEffortFlag, 'claude_code').defaultProfile.relaySpec.effortFlag = '--dangerously-skip-permissions';
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(badEffortFlag), { trustedKeys }).ok, false);
+
+  const badPermFlag = clone();
+  byId(badPermFlag, 'claude_code').defaultProfile.relaySpec.effortStyle = 'flag';
+  byId(badPermFlag, 'claude_code').defaultProfile.relaySpec.effortFlag = '--permission-mode';
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(badPermFlag), { trustedKeys }).ok, false);
+
+  // Reject effortFlag when effortStyle is not "flag"
+  const mismatchedFlag = clone();
+  byId(mismatchedFlag, 'codex').defaultProfile.relaySpec.effortStyle = 'config_kv';
+  byId(mismatchedFlag, 'codex').defaultProfile.relaySpec.effortConfigKey = 'model_reasoning_effort';
+  byId(mismatchedFlag, 'codex').defaultProfile.relaySpec.effortFlag = '--effort';
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(mismatchedFlag), { trustedKeys }).ok, false);
+
+  // Reject unsafe fallbackModels IDs, duplicates, and invalid effort levels
+  const badModelId = clone();
+  byId(badModelId, 'codex').fallbackModels = [{ id: '--inject', displayName: 'Bad', shortLabel: 'bad' }];
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(badModelId), { trustedKeys }).ok, false);
+
+  const dupModel = clone();
+  byId(dupModel, 'codex').fallbackModels = [
+    { id: 'gpt-5.4', displayName: 'GPT-5.4', shortLabel: '5.4' },
+    { id: 'GPT-5.4', displayName: 'GPT-5.4 Dup', shortLabel: '5.4' },
+  ];
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(dupModel), { trustedKeys }).ok, false);
+
+  const badEffortLevel = clone();
+  byId(badEffortLevel, 'codex').fallbackModels = [
+    { id: 'gpt-5.4', displayName: 'GPT-5.4', shortLabel: '5.4', supportedEfforts: ['turbo'] },
+  ];
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(badEffortLevel), { trustedKeys }).ok, false);
+
+  const badControlChar = clone();
+  byId(badControlChar, 'codex').fallbackModels = [
+    { id: 'gpt-5.4', displayName: 'GPT\x1b[31m', shortLabel: '5.4', supportedEfforts: ['high'] },
+  ];
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(badControlChar), { trustedKeys }).ok, false);
+
+  const badDefaultEffort = clone();
+  byId(badDefaultEffort, 'codex').fallbackModels = [
+    { id: 'o3', displayName: 'o3', shortLabel: 'o3', supportedEfforts: ['low', 'high'], defaultEffort: 'xhigh' },
+  ];
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(badDefaultEffort), { trustedKeys }).ok, false);
+
+  // Valid allowlisted effortConfigKey + fallbackModels passes cleanly
+  const valid = clone();
+  byId(valid, 'codex').defaultProfile.relaySpec.effortStyle = 'config_kv';
+  byId(valid, 'codex').defaultProfile.relaySpec.effortConfigKey = 'model_reasoning_effort';
+  delete byId(valid, 'codex').defaultProfile.relaySpec.effortFlag;
+  byId(valid, 'codex').fallbackModels = [
+    { id: 'gpt-5.4', displayName: 'GPT-5.4', shortLabel: '5.4', supportedEfforts: ['low', 'medium', 'high', 'xhigh'] },
+  ];
+  const res = validateHarnessRegistryBytes(JSON.stringify(valid), { trustedKeys });
+  assert.equal(res.ok, true, res.errors.join('; '));
+});

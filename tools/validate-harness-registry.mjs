@@ -25,6 +25,10 @@ const ALLOWED_PERCENT_SEMANTICS = new Set(['auto', 'remaining', 'used']);
 const ALLOWED_PROMPT_STYLES = new Set(['flag_equals', 'double_dash', 'flag_separate', 'none']);
 const ALLOWED_RELAY_TIERS = new Set(['acp', 'bidirectional_stream_json', 'oneshot_stream_json', 'raw_pty']);
 const ALLOWED_PERMISSION_MODES = new Set(['ask', 'accept-edits', 'plan', 'auto']);
+const ALLOWED_EFFORT_STYLES = new Set(['flag', 'config_kv', 'acp_config', 'model_variant']);
+const ALLOWED_EFFORT_CONFIG_KEYS = new Set(['model_reasoning_effort']);
+const ALLOWED_EFFORT_LEVELS = new Set(['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max']);
+const SAFE_MODEL_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,79}$/;
 
 const FORBIDDEN_SHELL_EXECUTABLES = new Set([
   'sh', 'bash', 'zsh', 'dash', 'fish', 'csh', 'tcsh', 'ksh',
@@ -241,6 +245,41 @@ function validateRelaySpec(relay, harnessId) {
   if (relay.modelFlag != null && relay.modelFlag !== '' && !isSafeFlagToken(relay.modelFlag)) {
     return `${harnessId}: invalid relaySpec.modelFlag "${relay.modelFlag}"`;
   }
+  const effortStyle = String(relay.effortStyle ?? '').trim();
+  const effortFlag = String(relay.effortFlag ?? '').trim();
+  const effortConfigKey = String(relay.effortConfigKey ?? '').trim();
+  if (effortStyle) {
+    if (!ALLOWED_EFFORT_STYLES.has(effortStyle)) {
+      return `${harnessId}: invalid relaySpec.effortStyle "${effortStyle}"`;
+    }
+    if (effortStyle === 'flag') {
+      const lowerFlag = effortFlag.toLowerCase();
+      if (!effortFlag || !isSafeFlagToken(effortFlag) || DANGEROUS_BYPASS_FLAGS.has(lowerFlag) || PERMISSION_OR_SANDBOX_FLAGS.has(lowerFlag)) {
+        return `${harnessId}: invalid or forbidden relaySpec.effortFlag "${effortFlag}"`;
+      }
+    } else if (effortFlag) {
+      return `${harnessId}: relaySpec.effortStyle=${effortStyle} must not include effortFlag`;
+    }
+    if (effortStyle === 'config_kv') {
+      if (!ALLOWED_EFFORT_CONFIG_KEYS.has(effortConfigKey)) {
+        return `${harnessId}: relaySpec.effortConfigKey "${effortConfigKey}" is not in allowlist`;
+      }
+    } else if (effortConfigKey) {
+      return `${harnessId}: relaySpec.effortStyle=${effortStyle} must not include effortConfigKey`;
+    }
+  } else if (effortFlag || effortConfigKey) {
+    return `${harnessId}: relaySpec.effortFlag / effortConfigKey require effortStyle`;
+  }
+  if (relay.supportedEfforts != null) {
+    if (!Array.isArray(relay.supportedEfforts) || relay.supportedEfforts.length > 10) {
+      return `${harnessId}: relaySpec.supportedEfforts must be an array (<=10)`;
+    }
+    for (const lvl of relay.supportedEfforts) {
+      if (typeof lvl !== 'string' || !ALLOWED_EFFORT_LEVELS.has(lvl)) {
+        return `${harnessId}: invalid relaySpec.supportedEfforts entry "${lvl}"`;
+      }
+    }
+  }
   const promptStyle = String(relay.promptStyle ?? '').trim();
   const promptFlag = String(relay.promptFlag ?? '').trim();
   if (promptStyle) {
@@ -397,6 +436,67 @@ function validateProfile(profile, harnessId) {
   return null;
 }
 
+function validateFallbackModels(models, harnessId) {
+  if (!Array.isArray(models) || models.length > 64) {
+    return `${harnessId}: fallbackModels must be an array (<=64)`;
+  }
+  const seen = new Set();
+  for (const m of models) {
+    if (!isPlainObject(m)) return `${harnessId}: fallbackModels entry must be an object`;
+    if (typeof m.id !== 'string' || !SAFE_MODEL_ID_RE.test(m.id)) {
+      return `${harnessId}: fallbackModels invalid id "${m.id}"`;
+    }
+    const lowerId = m.id.toLowerCase();
+    if (seen.has(lowerId)) return `${harnessId}: fallbackModels duplicate id "${m.id}"`;
+    seen.add(lowerId);
+    const CTRL_RE = /[\x00-\x1f\x7f-\x9f]/;
+    if (typeof m.displayName !== 'string' || !m.displayName.trim() || m.displayName.length > 120 || CTRL_RE.test(m.displayName)) {
+      return `${harnessId}: fallbackModels invalid displayName for "${m.id}"`;
+    }
+    if (m.shortLabel != null && (typeof m.shortLabel !== 'string' || m.shortLabel.length > 32 || CTRL_RE.test(m.shortLabel))) {
+      return `${harnessId}: fallbackModels invalid shortLabel for "${m.id}"`;
+    }
+    if (m.isFree != null && typeof m.isFree !== 'boolean') {
+      return `${harnessId}: fallbackModels isFree must be boolean for "${m.id}"`;
+    }
+    if (m.detailTag != null && (typeof m.detailTag !== 'string' || m.detailTag.length > 40 || CTRL_RE.test(m.detailTag))) {
+      return `${harnessId}: fallbackModels invalid detailTag for "${m.id}"`;
+    }
+    if (m.supportedEfforts != null) {
+      if (!Array.isArray(m.supportedEfforts) || m.supportedEfforts.length > 10) {
+        return `${harnessId}: fallbackModels.supportedEfforts must be an array (<=10) for "${m.id}"`;
+      }
+      for (const lvl of m.supportedEfforts) {
+        if (typeof lvl !== 'string' || !ALLOWED_EFFORT_LEVELS.has(lvl)) {
+          return `${harnessId}: fallbackModels invalid effort "${lvl}" for "${m.id}"`;
+        }
+      }
+    }
+    if (m.defaultEffort != null) {
+      if (typeof m.defaultEffort !== 'string' || !ALLOWED_EFFORT_LEVELS.has(m.defaultEffort)) {
+        return `${harnessId}: fallbackModels invalid defaultEffort "${m.defaultEffort}" for "${m.id}"`;
+      }
+      if (Array.isArray(m.supportedEfforts) && m.supportedEfforts.length > 0 && !m.supportedEfforts.includes(m.defaultEffort)) {
+        return `${harnessId}: fallbackModels defaultEffort "${m.defaultEffort}" not in supportedEfforts for "${m.id}"`;
+      }
+    }
+    if (m.acpModelValue != null && m.acpModelValue !== '' && (typeof m.acpModelValue !== 'string' || !SAFE_MODEL_ID_RE.test(m.acpModelValue))) {
+      return `${harnessId}: fallbackModels invalid acpModelValue "${m.acpModelValue}" for "${m.id}"`;
+    }
+    if (m.variantIdsByEffort != null) {
+      if (!isPlainObject(m.variantIdsByEffort) || Object.keys(m.variantIdsByEffort).length > 12) {
+        return `${harnessId}: fallbackModels.variantIdsByEffort must be an object (<=12) for "${m.id}"`;
+      }
+      for (const [k, v] of Object.entries(m.variantIdsByEffort)) {
+        if (!ALLOWED_EFFORT_LEVELS.has(k) || typeof v !== 'string' || !SAFE_MODEL_ID_RE.test(v)) {
+          return `${harnessId}: fallbackModels invalid variantIdsByEffort "${k}=${v}" for "${m.id}"`;
+        }
+      }
+    }
+  }
+  return null;
+}
+
 export function validateHarnessRegistryBytes(bytes, { trustedKeys = null, requireKey = null } = {}) {
   const errors = [];
   const buf = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes, 'utf8');
@@ -476,6 +576,10 @@ export function validateHarnessRegistryBytes(bytes, { trustedKeys = null, requir
     const profiles = [entry.defaultProfile, ...(Array.isArray(entry.versionProfiles) ? entry.versionProfiles : [])];
     for (const p of profiles) {
       const err = validateProfile(p, id);
+      if (err) errors.push(err);
+    }
+    if (entry.fallbackModels != null) {
+      const err = validateFallbackModels(entry.fallbackModels, id);
       if (err) errors.push(err);
     }
   }

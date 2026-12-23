@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "2026-12-23.2",
+ "version": "2026-12-23.3",
  "keyId": "k1",
- "checkedAt": "2026-12-23T06:12:00Z",
+ "checkedAt": "2026-12-23T09:40:00Z",
  "harnesses": [
   {
    "binaries": [
@@ -41,6 +41,7 @@
       "acp",
       "--stdio"
      ],
+     "effortStyle": "acp_config",
      "helpProbeSubcommand": "acp",
      "optionalFlags": [],
      "permissionModeArgs": {
@@ -53,6 +54,12 @@
      },
      "requiredHelpTokens": [
       "acp"
+     ],
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
      ],
      "tier": "acp"
     },
@@ -157,6 +164,8 @@
       "--output-format",
       "stream-json"
      ],
+     "effortFlag": "--effort",
+     "effortStyle": "flag",
      "modelFlag": "--model",
      "optionalFlags": [
       "--verbose",
@@ -193,6 +202,13 @@
      ],
      "resumeStyle": "flag",
      "resumeToken": "--resume",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
      "tier": "bidirectional_stream_json"
     },
     "sessionSpec": {
@@ -243,6 +259,45 @@
     "versionConstraint": "*"
    },
    "displayName": "Claude Code",
+   "fallbackModels": [
+    {
+     "displayName": "Claude Opus",
+     "id": "opus",
+     "isFree": false,
+     "shortLabel": "opus",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ]
+    },
+    {
+     "displayName": "Claude Sonnet",
+     "id": "sonnet",
+     "isFree": false,
+     "shortLabel": "sonnet",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ]
+    },
+    {
+     "displayName": "Claude Haiku",
+     "id": "haiku",
+     "isFree": false,
+     "shortLabel": "haiku",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    }
+   ],
    "id": "claude_code",
    "installRecipes": [
     {
@@ -305,6 +360,8 @@
       "exec",
       "--json"
      ],
+     "effortConfigKey": "model_reasoning_effort",
+     "effortStyle": "config_kv",
      "helpProbeSubcommand": "exec",
      "modelFlag": "--model",
      "optionalFlags": [],
@@ -331,6 +388,12 @@
      ],
      "resumeStyle": "subcommand",
      "resumeToken": "resume",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ],
      "tier": "oneshot_stream_json"
     },
     "sessionSpec": {
@@ -381,6 +444,55 @@
     "versionConstraint": "*"
    },
    "displayName": "Codex CLI",
+   "fallbackModels": [
+    {
+     "displayName": "GPT-5.4",
+     "id": "gpt-5.4",
+     "isFree": false,
+     "shortLabel": "gpt-5.4",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    {
+     "displayName": "GPT-5.3 Codex",
+     "id": "gpt-5.3-codex",
+     "isFree": false,
+     "shortLabel": "5.3-cx",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    {
+     "displayName": "GPT-5.2 Codex",
+     "id": "gpt-5.2-codex",
+     "isFree": false,
+     "shortLabel": "5.2-cx",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+     ]
+    },
+    {
+     "displayName": "o3",
+     "id": "o3",
+     "isFree": false,
+     "shortLabel": "o3",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high"
+     ]
+    }
+   ],
    "id": "codex",
    "installRecipes": [
     {
@@ -443,12 +555,20 @@
      "baseArgs": [
       "acp"
      ],
+     "effortStyle": "acp_config",
      "helpProbeSubcommand": "acp",
      "modelFlag": "--model",
      "optionalFlags": [],
      "permissionModeArgs": {},
      "requiredHelpTokens": [
       "acp"
+     ],
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
      ],
      "tier": "acp"
     },
@@ -617,6 +737,22 @@
     "versionConstraint": "*"
    },
    "displayName": "Gemini CLI",
+   "fallbackModels": [
+    {
+     "displayName": "Gemini 2.5 Pro",
+     "id": "gemini-2.5-pro",
+     "isFree": false,
+     "shortLabel": "2.5-pro",
+     "supportedEfforts": []
+    },
+    {
+     "displayName": "Gemini 2.5 Flash",
+     "id": "gemini-2.5-flash",
+     "isFree": false,
+     "shortLabel": "2.5-flash",
+     "supportedEfforts": []
+    }
+   ],
    "id": "gemini",
    "installRecipes": [
     {
@@ -670,6 +806,7 @@
      "baseArgs": [
       "acp"
      ],
+     "effortStyle": "acp_config",
      "helpProbeSubcommand": "acp",
      "optionalFlags": [],
      "permissionModeArgs": {},
