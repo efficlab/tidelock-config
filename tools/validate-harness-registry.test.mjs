@@ -101,8 +101,11 @@ test('rejects omitted required Swift Codable fields (source, optionalFlags, disp
 });
 
 test('diffHarnessRegistries detects normal hotfix vs privilege-shrinkage fields (including brewIsCask, removed, new native_script)', () => {
+  const [curDate, curSeq] = String(currentFeed.version).split('.');
+  const nextVer = (offset) => `${curDate}.${Number(curSeq) + offset}`;
+
   const hotfix = clone();
-  hotfix.version = '2026-12-23.1';
+  hotfix.version = nextVer(1);
   const cc = byId(hotfix, 'claude_code');
   cc.versionProfiles.push({
     ...structuredClone(cc.defaultProfile),
@@ -114,7 +117,7 @@ test('diffHarnessRegistries detects normal hotfix vs privilege-shrinkage fields 
   assert.equal(d1.needsAppRelease, false);
 
   const restricted = clone();
-  restricted.version = '2026-12-23.2';
+  restricted.version = nextVer(2);
   byId(restricted, 'claude_code').brewIsCask = true;
   restricted.harnesses.push({
     ...structuredClone(byId(restricted, 'agy')),
@@ -131,7 +134,7 @@ test('diffHarnessRegistries detects normal hotfix vs privilege-shrinkage fields 
   );
 
   const removed = clone();
-  removed.version = '2026-12-23.3';
+  removed.version = nextVer(3);
   removed.harnesses = removed.harnesses.filter((h) => h.id !== 'comate');
   const d3 = diffHarnessRegistries(currentFeed, removed);
   assert.deepEqual(d3.removedHarnesses, ['comate']);

@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "2026-12-22.1",
+ "version": "2026-12-23.1",
  "keyId": "k1",
- "checkedAt": "2026-12-22T16:00:00Z",
+ "checkedAt": "2026-12-23T05:50:00Z",
  "harnesses": [
   {
    "binaries": [
@@ -1144,21 +1144,15 @@
    "id": "codebuddy",
    "installRecipes": [
     {
-     "channel": "native_script",
-     "displayCommand": "curl -fsSL https://copilot.tencent.com/cli/install.sh | bash",
-     "scriptURL": "https://copilot.tencent.com/cli/install.sh",
-     "shell": "bash"
+     "channel": "npm",
+     "displayCommand": "npm install -g @tencent-ai/codebuddy-code",
+     "packageName": "@tencent-ai/codebuddy-code"
     },
     {
      "brewTap": "Tencent-CodeBuddy/tap",
      "channel": "brew_formula",
      "displayCommand": "brew install Tencent-CodeBuddy/tap/codebuddy-code",
      "packageName": "codebuddy-code"
-    },
-    {
-     "channel": "npm",
-     "displayCommand": "npm install -g @tencent-ai/codebuddy-code",
-     "packageName": "@tencent-ai/codebuddy-code"
     }
    ],
    "logoKey": "codebuddy",
