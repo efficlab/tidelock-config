@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "2026-12-23.1",
+ "version": "2026-12-23.2",
  "keyId": "k1",
- "checkedAt": "2026-12-23T05:50:00Z",
+ "checkedAt": "2026-12-23T06:12:00Z",
  "harnesses": [
   {
    "binaries": [
@@ -720,17 +720,22 @@
    "versionProfiles": []
   },
   {
-   "appBundlePath": "/Applications/Cursor.app",
+   "appBundlePath": "/Applications/Grok Build.app",
    "binaries": [
-    "cursor"
+    "cursor",
+    "grok-build"
    ],
    "brewIsCask": true,
-   "brewPackageName": "cursor",
+   "brewPackageName": "grok-build-app",
    "defaultProfile": {
     "authChecks": [
      {
       "path": "~/Library/Application Support/Cursor/User/globalStorage",
       "type": "directory_non_empty"
+     },
+     {
+      "path": "/Applications/Grok Build.app",
+      "type": "app_bundle"
      },
      {
       "path": "/Applications/Cursor.app",
@@ -739,8 +744,8 @@
     ],
     "loginSpec": {
      "args": [],
-     "displayCommand": "open -a Cursor",
-     "hintZH": "打开 Cursor 桌面应用完成账号登录",
+     "displayCommand": "open -a 'Grok Build'",
+     "hintZH": "打开 Cursor / Grok Build 桌面应用完成账号登录",
      "mode": "open_app"
     },
     "sessionSpec": {
@@ -762,8 +767,8 @@
    "installRecipes": [
     {
      "channel": "brew_cask",
-     "displayCommand": "brew install --cask cursor",
-     "packageName": "cursor"
+     "displayCommand": "brew install --cask grok-build-app",
+     "packageName": "grok-build-app"
     }
    ],
    "logoKey": "cursor",
