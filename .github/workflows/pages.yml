@@ -9,6 +9,7 @@ on:
       - 'keys/**'
       - 'tools/build.mjs'
       - 'tools/verify.mjs'
+      - 'tools/validate-harness-registry.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -20,7 +21,67 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Unsigned harness-registry PRs merged to main are validated and signed here before publish.
+  # Other feeds (such as price-catalog) are never auto-signed on push and must already carry a valid .sig.
+  sign-feeds:
+    runs-on: ubuntu-latest
+    environment: feed-signing
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.sign.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check signatures and sign harness-registry if needed
+        id: sign
+        env:
+          KEY: ${{ secrets.TIDELOCK_FEED_KEY_K1 }}
+        run: |
+          node -e "
+            import { readdirSync } from 'node:fs';
+            import { verifyFeed } from './tools/verify.mjs';
+            const names = readdirSync('feeds').filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
+            for (const name of names) {
+              if (name === 'harness-registry') continue;
+              verifyFeed('.', name);
+            }
+          "
+          if node -e "import { verifyFeed } from './tools/verify.mjs'; verifyFeed('.', 'harness-registry');" 2>/dev/null; then
+            echo "harness-registry signature already valid."
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [ -n "$KEY" ] || { echo "Missing TIDELOCK_FEED_KEY_K1 secret"; exit 1; }
+          node tools/validate-harness-registry.mjs --require-key k1
+          install -d -m 700 "$RUNNER_TEMP/keys"
+          (umask 077 && printf '%s\n' "$KEY" > "$RUNNER_TEMP/keys/k1.pem")
+          TIDELOCK_FEED_KEY_DIR="$RUNNER_TEMP/keys" node tools/sign.mjs harness-registry
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feeds/harness-registry.json.sig
+          git commit -m "Sign harness-registry [skip ci]"
+          if ! git push origin HEAD:main; then
+            git pull --rebase origin main
+            if ! node -e "import { verifyFeed } from './tools/verify.mjs'; verifyFeed('.', 'harness-registry');" 2>/dev/null; then
+              node tools/validate-harness-registry.mjs --require-key k1
+              TIDELOCK_FEED_KEY_DIR="$RUNNER_TEMP/keys" node tools/sign.mjs harness-registry
+              git add feeds/harness-registry.json.sig
+              git commit --amend --no-edit
+            fi
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Remove signing key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+
   publish:
+    needs: sign-feeds
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -31,6 +92,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.sign-feeds.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22

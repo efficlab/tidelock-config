@@ -1,0 +1,37 @@
+name: PR feed check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'feeds/**'
+      - 'keys/**'
+      - 'tools/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run validator unit tests
+        run: node --test tools/validate-harness-registry.test.mjs
+      - name: Validate changed feeds
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          base="origin/$BASE_REF"
+          changed=$(git diff --name-only "$base"...HEAD)
+          if printf '%s\n' "$changed" | grep -qx 'feeds/harness-registry.json'; then
+            node tools/validate-harness-registry.mjs --against-ref "$base" --require-key k1
+          else
+            node tools/validate-harness-registry.mjs
+          fi
+          node -e "import { verifyFeed } from './tools/verify.mjs'; verifyFeed('.', 'price-catalog');"
