@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2026-12-26.2",
+ "version": "2026-12-26.3",
  "keyId": "k1",
  "generatedAt": "2026-12-26T16:57:07Z",
  "checkedAt": "2026-12-26T16:57:07Z",
@@ -1419,7 +1419,6 @@
    "contextWindow": {
     "tokens": 1000000
    },
-   "note": "auto-added from LiteLLM; check the name and long-context tier",
    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
    "checkedAt": "2026-12-26"
   }
