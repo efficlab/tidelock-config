@@ -3,7 +3,7 @@
 // (BerriAI/litellm model_prices_and_context_window.json, MIT) and writes the proposed catalog in place.
 // - price changes for tracked models (sources/litellm-map.json says which LiteLLM key tracks which model)
 // - new Anthropic / OpenAI / Gemini chat models not covered by the catalog and not in sources/litellm-ignore.json
-// Long-context tiers, plans and pools are not touched (edited by hand).
+// Long-context tiers, context windows of listed models, plans and pools are not touched (edited by hand).
 // Usage: node tools/sync-litellm.mjs [--litellm <file>] [--now <iso>] [--summary <file>] [--body <file>]
 // Prints `changed=true|false` (for $GITHUB_OUTPUT); the feed is only rewritten when something changed.
 // Exits 3 (after writing summary and body) when a tracked model is missing from LiteLLM: prices cannot be called checked.
@@ -109,7 +109,9 @@ for (const [key, entry] of Object.entries(litellm)) {
   const ext = perMTok(entry.cache_creation_input_token_cost_above_1hr);
   if (ext != null) rates.cacheWriteExtended = ext;
   const maker = makerOf(entry);
-  const model = { id, name: displayName(id), maker, match: [id], usdPerMTok: rates, note: 'auto-added from LiteLLM; check the name and long-context tier', source: SOURCES[maker], checkedAt: now.toISOString().slice(0, 10) };
+  // OpenAI is left out: Codex runs its models with a smaller window than the API figure LiteLLM lists.
+  const contextWindow = maker !== 'OpenAI' && Number.isInteger(entry.max_input_tokens) ? { contextWindow: { tokens: entry.max_input_tokens } } : {};
+  const model = { id, name: displayName(id), maker, match: [id], usdPerMTok: rates, ...contextWindow, note: 'auto-added from LiteLLM; check the name and long-context tier', source: SOURCES[maker], checkedAt: now.toISOString().slice(0, 10) };
   catalog.models.push(model);
   newModels.push({ id, key, name: model.name, input, output });
 }

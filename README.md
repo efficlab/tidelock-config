@@ -12,7 +12,7 @@ Published with GitHub Pages:
 
 | Feed | Contents |
 | --- | --- |
-| `price-catalog` | Subscription plans and monthly prices, API token prices per model, quota pool layout used by the 比价 (price comparison) tab |
+| `price-catalog` | Subscription plans and monthly prices, API token prices and context window per model, quota pool layout used by the 比价 (price comparison) tab |
 | `harness-registry` | Declarative CLI command, auth probe, usage parser, and structured relay mappings for official AI coding harnesses used by the Harness tab and `tide` CLI |
 
 ## Trust model
@@ -42,6 +42,14 @@ environment for `daily.yml` and `pages.yml` (`sign-feeds`).
 Signing in CI uses the `TIDELOCK_FEED_KEY_K1` secret of the `feed-signing` environment (main branch only).
 `sources/litellm-map.json` maps catalog models to LiteLLM keys (`null` = not tracked); keys in
 `sources/litellm-ignore.json` are never proposed as new models.
+
+## Context windows
+
+`models[].contextWindow` in `price-catalog` is what the apps show as the limit when a harness does not report one itself:
+`tokens` for the model, and `byHarness` where a harness runs it with a smaller window (Codex: `context_window` in
+[models.json](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json)). Models that need an explicit
+opt-in for 1M, such as `claude-opus-4-6[1m]`, are listed with their default window. It is edited by hand; the daily check
+only fills it in for new Anthropic and Google models. Apps that do not know the field ignore it.
 
 ## Updating a feed
 
