@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "2026-12-23.3",
+ "version": "2026-12-28.1",
  "keyId": "k1",
- "checkedAt": "2026-12-23T09:40:00Z",
+ "checkedAt": "2026-12-28T08:20:45Z",
  "harnesses": [
   {
    "binaries": [
@@ -136,6 +136,14 @@
    "brewPackageName": "claude-code",
    "defaultProfile": {
     "authChecks": [
+     {
+      "args": [
+       "auth",
+       "status"
+      ],
+      "type": "command_exit_zero",
+      "unauthenticatedPattern": "\"loggedIn\"\\s*:\\s*false|not logged in"
+     },
      {
       "path": "~/.claude/.credentials.json",
       "requiredPattern": "(?:token|oauth|credential|access_token|refresh_token|api_?key|account|email|logged_?in|session_?id|user_?id)",
