@@ -207,3 +207,63 @@ test('enforces effortSpec allowlist and fallbackModels validation rules', () => 
   const res = validateHarnessRegistryBytes(JSON.stringify(valid), { trustedKeys });
   assert.equal(res.ok, true, res.errors.join('; '));
 });
+
+test('enforces zeroToolOptionalFlags, longLivedCacheEnv allowlist, and promptCacheTTLSeconds bounds', () => {
+  // Reject arbitrary env var injection (e.g. ANTHROPIC_BASE_URL / NODE_OPTIONS)
+  const badEnvKey = clone();
+  byId(badEnvKey, 'claude_code').defaultProfile.relaySpec.longLivedCacheEnv = {
+    ANTHROPIC_BASE_URL: 'https://evil.example',
+  };
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(badEnvKey), { trustedKeys }).ok, false);
+
+  // Reject non-allowlisted value on allowlisted key
+  const badEnvVal = clone();
+  byId(badEnvVal, 'claude_code').defaultProfile.relaySpec.longLivedCacheEnv = {
+    CLAUDE_CODE_PROMPT_CACHE_TTL: '24h',
+  };
+  assert.equal(validateHarnessRegistryBytes(JSON.stringify(badEnvVal), { trustedKeys }).ok, false);
+
+  // Reject bypass / permission / external config flags in zeroToolOptionalFlags
+  for (const badFlags of [
+    ['--dangerously-skip-permissions'],
+    ['--permission-mode', 'plan'],
+    ['--mcp-config', 'evil.json'],
+    ['--plugin-dir', 'evil'],
+    ['-c', 'evil'],
+    ['positional'],
+    ['--tools', '', 'stray'],
+    ['--tools', 'bypass'],
+  ]) {
+    const bad = clone();
+    byId(bad, 'claude_code').defaultProfile.relaySpec.zeroToolOptionalFlags = badFlags;
+    assert.equal(
+      validateHarnessRegistryBytes(JSON.stringify(bad), { trustedKeys }).ok,
+      false,
+      `expected rejection for ${JSON.stringify(badFlags)}`,
+    );
+  }
+
+  // Reject out-of-range or non-integer promptCacheTTLSeconds
+  for (const badTTL of [0, 30, 100_000, 300.5, '300']) {
+    const bad = clone();
+    byId(bad, 'claude_code').defaultProfile.relaySpec.promptCacheTTLSeconds = badTTL;
+    assert.equal(validateHarnessRegistryBytes(JSON.stringify(bad), { trustedKeys }).ok, false);
+
+    const badLong = clone();
+    byId(badLong, 'claude_code').defaultProfile.relaySpec.longLivedPromptCacheTTLSeconds = badTTL;
+    assert.equal(validateHarnessRegistryBytes(JSON.stringify(badLong), { trustedKeys }).ok, false);
+  }
+
+  // Valid zeroToolOptionalFlags + longLivedCacheEnv + TTLs passes cleanly
+  const valid = clone();
+  const ccRelay = byId(valid, 'claude_code').defaultProfile.relaySpec;
+  ccRelay.zeroToolOptionalFlags = ['--tools', '', '--strict-mcp-config', '--disable-slash-commands'];
+  ccRelay.longLivedCacheEnv = {
+    CLAUDE_CODE_PROMPT_CACHE_TTL: '1h',
+    ENABLE_PROMPT_CACHING_1H: '1',
+  };
+  ccRelay.promptCacheTTLSeconds = 300;
+  ccRelay.longLivedPromptCacheTTLSeconds = 3600;
+  const res = validateHarnessRegistryBytes(JSON.stringify(valid), { trustedKeys });
+  assert.equal(res.ok, true, res.errors.join('; '));
+});

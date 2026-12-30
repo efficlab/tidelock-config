@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "2026-12-28.1",
+ "version": "2026-12-30.1",
  "keyId": "k1",
- "checkedAt": "2026-12-28T08:20:45Z",
+ "checkedAt": "2026-12-30T00:40:59Z",
  "harnesses": [
   {
    "binaries": [
@@ -52,6 +52,7 @@
        "--sandbox"
       ]
      },
+     "promptCacheTTLSeconds": 300,
      "requiredHelpTokens": [
       "acp"
      ],
@@ -174,6 +175,11 @@
      ],
      "effortFlag": "--effort",
      "effortStyle": "flag",
+     "longLivedCacheEnv": {
+      "CLAUDE_CODE_PROMPT_CACHE_TTL": "1h",
+      "ENABLE_PROMPT_CACHING_1H": "1"
+     },
+     "longLivedPromptCacheTTLSeconds": 3600,
      "modelFlag": "--model",
      "optionalFlags": [
       "--verbose",
@@ -204,6 +210,7 @@
        "stdio"
       ]
      },
+     "promptCacheTTLSeconds": 300,
      "requiredHelpTokens": [
       "--input-format",
       "--output-format"
@@ -217,7 +224,13 @@
       "xhigh",
       "max"
      ],
-     "tier": "bidirectional_stream_json"
+     "tier": "bidirectional_stream_json",
+     "zeroToolOptionalFlags": [
+      "--tools",
+      "",
+      "--strict-mcp-config",
+      "--disable-slash-commands"
+     ]
     },
     "sessionSpec": {
      "interactiveArgs": [],
@@ -389,6 +402,7 @@
        "read-only"
       ]
      },
+     "promptCacheTTLSeconds": 1800,
      "promptStyle": "double_dash",
      "requiredHelpTokens": [
       "exec",
@@ -568,6 +582,7 @@
      "modelFlag": "--model",
      "optionalFlags": [],
      "permissionModeArgs": {},
+     "promptCacheTTLSeconds": 300,
      "requiredHelpTokens": [
       "acp"
      ],
@@ -687,6 +702,7 @@
        "--yolo"
       ]
      },
+     "promptCacheTTLSeconds": 300,
      "promptFlag": "-p",
      "promptStyle": "flag",
      "requiredHelpTokens": [
@@ -818,6 +834,7 @@
      "helpProbeSubcommand": "acp",
      "optionalFlags": [],
      "permissionModeArgs": {},
+     "promptCacheTTLSeconds": 300,
      "requiredHelpTokens": [
       "acp"
      ],

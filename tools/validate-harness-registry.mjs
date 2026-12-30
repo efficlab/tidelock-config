@@ -28,6 +28,12 @@ const ALLOWED_PERMISSION_MODES = new Set(['ask', 'accept-edits', 'plan', 'auto']
 const ALLOWED_EFFORT_STYLES = new Set(['flag', 'config_kv', 'acp_config', 'model_variant']);
 const ALLOWED_EFFORT_CONFIG_KEYS = new Set(['model_reasoning_effort']);
 const ALLOWED_EFFORT_LEVELS = new Set(['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max']);
+const ALLOWED_LONG_LIVED_CACHE_ENV = {
+  CLAUDE_CODE_PROMPT_CACHE_TTL: new Set(['5m', '1h']),
+  ENABLE_PROMPT_CACHING_1H: new Set(['1', 'true']),
+};
+const PROMPT_CACHE_TTL_MIN_SECONDS = 60;
+const PROMPT_CACHE_TTL_MAX_SECONDS = 86_400;
 const SAFE_MODEL_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,79}$/;
 
 const FORBIDDEN_SHELL_EXECUTABLES = new Set([
@@ -38,6 +44,22 @@ const FORBIDDEN_SHELL_EXECUTABLES = new Set([
 ]);
 
 const FORBIDDEN_PROFILE_ARG_FLAGS = new Set(['-c', '-e', '--eval', '--exec', '-x']);
+
+const FORBIDDEN_ZERO_TOOL_FLAGS = new Set([
+  '--mcp-config',
+  '--plugin-dir',
+  '--settings',
+  '--setting-sources',
+  '--add-dir',
+  '--agent',
+  '--agents',
+  '--allowed-tools',
+  '--allowedtools',
+  '--system-prompt',
+  '--system-prompt-file',
+  '--append-system-prompt',
+  '--append-system-prompt-file',
+]);
 
 const DANGEROUS_BYPASS_FLAGS = new Set([
   '-y',
@@ -316,6 +338,76 @@ function validateRelaySpec(relay, harnessId) {
   for (const tok of requiredHelpTokens) {
     if (!isSafeFlagToken(tok) && !isSafeSubcommandToken(tok)) {
       return `${harnessId}: invalid relaySpec.requiredHelpTokens entry "${tok}"`;
+    }
+  }
+  if (relay.zeroToolOptionalFlags != null) {
+    if (!isStringArray(relay.zeroToolOptionalFlags) || relay.zeroToolOptionalFlags.length > 16) {
+      return `${harnessId}: relaySpec.zeroToolOptionalFlags must be a string array (<=16)`;
+    }
+    let prevWasBareFlag = false;
+    for (const arg of relay.zeroToolOptionalFlags) {
+      if (arg.startsWith('-')) {
+        const eqIdx = arg.indexOf('=');
+        if (eqIdx >= 0) {
+          const flagPart = arg.slice(0, eqIdx);
+          const valPart = arg.slice(eqIdx + 1);
+          const lowerFlag = flagPart.toLowerCase();
+          if (!isSafeFlagToken(flagPart)
+            || DANGEROUS_BYPASS_FLAGS.has(lowerFlag)
+            || PERMISSION_OR_SANDBOX_FLAGS.has(lowerFlag)
+            || FORBIDDEN_PROFILE_ARG_FLAGS.has(lowerFlag)
+            || FORBIDDEN_ZERO_TOOL_FLAGS.has(lowerFlag)) {
+            return `${harnessId}: invalid or forbidden relaySpec.zeroToolOptionalFlags flag "${arg}"`;
+          }
+          if (valPart !== '' && (!isSafeRelayArgument(valPart) || DANGEROUS_MODE_VALUES.has(valPart.toLowerCase()))) {
+            return `${harnessId}: invalid relaySpec.zeroToolOptionalFlags value "${arg}"`;
+          }
+          prevWasBareFlag = false;
+        } else {
+          const lowerFlag = arg.toLowerCase();
+          if (!isSafeFlagToken(arg)
+            || DANGEROUS_BYPASS_FLAGS.has(lowerFlag)
+            || PERMISSION_OR_SANDBOX_FLAGS.has(lowerFlag)
+            || FORBIDDEN_PROFILE_ARG_FLAGS.has(lowerFlag)
+            || FORBIDDEN_ZERO_TOOL_FLAGS.has(lowerFlag)) {
+            return `${harnessId}: invalid or forbidden relaySpec.zeroToolOptionalFlags flag "${arg}"`;
+          }
+          prevWasBareFlag = true;
+        }
+      } else {
+        if (!prevWasBareFlag) {
+          return `${harnessId}: relaySpec.zeroToolOptionalFlags forbids stray positional arg "${arg}"`;
+        }
+        if (arg !== '' && (!isSafeRelayArgument(arg) || DANGEROUS_MODE_VALUES.has(arg.toLowerCase()))) {
+          return `${harnessId}: invalid relaySpec.zeroToolOptionalFlags value "${arg}"`;
+        }
+        prevWasBareFlag = false;
+      }
+    }
+  }
+  if (relay.longLivedCacheEnv != null) {
+    if (!isPlainObject(relay.longLivedCacheEnv) || Object.keys(relay.longLivedCacheEnv).length > 8) {
+      return `${harnessId}: relaySpec.longLivedCacheEnv must be an object (<=8)`;
+    }
+    for (const [envKey, envVal] of Object.entries(relay.longLivedCacheEnv)) {
+      if (!Object.hasOwn(ALLOWED_LONG_LIVED_CACHE_ENV, envKey)) {
+        return `${harnessId}: relaySpec.longLivedCacheEnv key "${envKey}" is not in allowlist`;
+      }
+      if (typeof envVal !== 'string' || !ALLOWED_LONG_LIVED_CACHE_ENV[envKey].has(envVal)) {
+        return `${harnessId}: relaySpec.longLivedCacheEnv[${envKey}] value "${envVal}" is not in allowlist`;
+      }
+    }
+  }
+  if (relay.promptCacheTTLSeconds != null) {
+    const ttl = relay.promptCacheTTLSeconds;
+    if (!Number.isInteger(ttl) || ttl < PROMPT_CACHE_TTL_MIN_SECONDS || ttl > PROMPT_CACHE_TTL_MAX_SECONDS) {
+      return `${harnessId}: relaySpec.promptCacheTTLSeconds must be an integer in ${PROMPT_CACHE_TTL_MIN_SECONDS}..${PROMPT_CACHE_TTL_MAX_SECONDS}`;
+    }
+  }
+  if (relay.longLivedPromptCacheTTLSeconds != null) {
+    const ttl = relay.longLivedPromptCacheTTLSeconds;
+    if (!Number.isInteger(ttl) || ttl < PROMPT_CACHE_TTL_MIN_SECONDS || ttl > PROMPT_CACHE_TTL_MAX_SECONDS) {
+      return `${harnessId}: relaySpec.longLivedPromptCacheTTLSeconds must be an integer in ${PROMPT_CACHE_TTL_MIN_SECONDS}..${PROMPT_CACHE_TTL_MAX_SECONDS}`;
     }
   }
   return null;
