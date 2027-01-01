@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "version": "2026-12-30.1",
+ "version": "2027-01-01.1",
  "keyId": "k1",
- "checkedAt": "2026-12-30T00:40:59Z",
+ "checkedAt": "2027-01-01T04:35:00Z",
  "harnesses": [
   {
    "binaries": [
@@ -688,9 +688,9 @@
     },
     "relaySpec": {
      "baseArgs": [
-      "--output-format",
-      "stream-json"
+      "--acp"
      ],
+     "effortStyle": "acp_config",
      "modelFlag": "--model",
      "optionalFlags": [],
      "permissionModeArgs": {
@@ -698,19 +698,24 @@
        "--approval-mode",
        "auto_edit"
       ],
+      "ask": [
+       "--approval-mode",
+       "default"
+      ],
       "auto": [
-       "--yolo"
+       "--approval-mode",
+       "yolo"
+      ],
+      "plan": [
+       "--approval-mode",
+       "plan"
       ]
      },
      "promptCacheTTLSeconds": 300,
-     "promptFlag": "-p",
-     "promptStyle": "flag",
      "requiredHelpTokens": [
-      "--output-format"
+      "--acp"
      ],
-     "resumeStyle": "flag",
-     "resumeToken": "--resume",
-     "tier": "oneshot_stream_json"
+     "tier": "acp"
     },
     "sessionSpec": {
      "interactiveArgs": [],
@@ -962,6 +967,37 @@
      "hintZH": "进入终端后输入 /auth 完成通义 OAuth 登录",
      "mode": "interactive_terminal"
     },
+    "relaySpec": {
+     "baseArgs": [
+      "--acp"
+     ],
+     "effortStyle": "acp_config",
+     "modelFlag": "--model",
+     "optionalFlags": [],
+     "permissionModeArgs": {
+      "accept-edits": [
+       "--approval-mode",
+       "auto-edit"
+      ],
+      "ask": [
+       "--approval-mode",
+       "default"
+      ],
+      "auto": [
+       "--approval-mode",
+       "yolo"
+      ],
+      "plan": [
+       "--approval-mode",
+       "plan"
+      ]
+     },
+     "promptCacheTTLSeconds": 300,
+     "requiredHelpTokens": [
+      "--acp"
+     ],
+     "tier": "acp"
+    },
     "sessionSpec": {
      "interactiveArgs": [],
      "promptFlag": "-i",
@@ -1063,6 +1099,20 @@
     "nativeUpgradeArgs": [
      "update"
     ],
+    "relaySpec": {
+     "baseArgs": [
+      "acp"
+     ],
+     "effortStyle": "acp_config",
+     "helpProbeSubcommand": "acp",
+     "optionalFlags": [],
+     "permissionModeArgs": {},
+     "promptCacheTTLSeconds": 300,
+     "requiredHelpTokens": [
+      "acp"
+     ],
+     "tier": "acp"
+    },
     "sessionSpec": {
      "interactiveArgs": [],
      "promptStyle": "double_dash"
@@ -1165,6 +1215,35 @@
     "nativeUpgradeArgs": [
      "update"
     ],
+    "relaySpec": {
+     "baseArgs": [
+      "--acp"
+     ],
+     "effortStyle": "acp_config",
+     "modelFlag": "--model",
+     "optionalFlags": [],
+     "permissionModeArgs": {
+      "accept-edits": [
+       "--permission-mode",
+       "accept_edits"
+      ],
+      "ask": [
+       "--permission-mode",
+       "default"
+      ],
+      "auto": [
+       "--permission-mode",
+       "bypass_permissions"
+      ],
+      "plan": [
+       "--permission-mode",
+       "default"
+      ]
+     },
+     "promptCacheTTLSeconds": 300,
+     "requiredHelpTokens": [],
+     "tier": "acp"
+    },
     "sessionSpec": {
      "interactiveArgs": [],
      "promptStyle": "double_dash"
@@ -1260,6 +1339,46 @@
     "nativeUpgradeArgs": [
      "update"
     ],
+    "relaySpec": {
+     "baseArgs": [
+      "--acp"
+     ],
+     "effortFlag": "--effort",
+     "effortStyle": "flag",
+     "modelFlag": "--model",
+     "optionalFlags": [],
+     "permissionModeArgs": {
+      "accept-edits": [
+       "--permission-mode",
+       "acceptEdits"
+      ],
+      "ask": [
+       "--permission-mode",
+       "default"
+      ],
+      "auto": [
+       "--permission-mode",
+       "bypassPermissions"
+      ],
+      "plan": [
+       "--permission-mode",
+       "plan"
+      ]
+     },
+     "promptCacheTTLSeconds": 300,
+     "requiredHelpTokens": [
+      "--acp"
+     ],
+     "supportedEfforts": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "tier": "acp"
+    },
     "sessionSpec": {
      "interactiveArgs": [],
      "promptStyle": "double_dash"
@@ -1350,6 +1469,33 @@
      "displayCommand": "iflow  # /auth",
      "hintZH": "进入终端后输入 /auth 完成心流账号登录",
      "mode": "interactive_terminal"
+    },
+    "relaySpec": {
+     "baseArgs": [
+      "--experimental-acp"
+     ],
+     "effortStyle": "acp_config",
+     "modelFlag": "--model",
+     "optionalFlags": [],
+     "permissionModeArgs": {
+      "accept-edits": [
+       "--autoEdit"
+      ],
+      "ask": [
+       "--default"
+      ],
+      "auto": [
+       "--yolo"
+      ],
+      "plan": [
+       "--plan"
+      ]
+     },
+     "promptCacheTTLSeconds": 300,
+     "requiredHelpTokens": [
+      "--experimental-acp"
+     ],
+     "tier": "acp"
     },
     "sessionSpec": {
      "interactiveArgs": [],
