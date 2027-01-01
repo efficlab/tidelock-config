@@ -1,6 +1,6 @@
 # tidelock-config
 
-Signed configuration feeds for the Tidelock apps (macOS, iOS and the `tide` CLI): data that changes more often
+Signed configuration feeds for [Tidelock](https://efficlab.com/tidelock/) (macOS, iOS and the `tide` CLI): data that changes more often
 than the apps ship, such as subscription plan prices and model API prices.
 
 Published with GitHub Pages:

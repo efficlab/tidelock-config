@@ -28,6 +28,6 @@ for (const name of names) {
   });
 }
 writeFileSync(join(out, 'v1', 'index.json'), `${JSON.stringify({ feeds: index }, null, 1)}\n`);
-writeFileSync(join(out, 'index.html'), '<!doctype html><meta charset="utf-8"><title>Tidelock config</title><p>Signed configuration feeds for the Tidelock apps. See <a href="v1/index.json">v1/index.json</a>.</p>\n');
+writeFileSync(join(out, 'index.html'), '<!doctype html><meta charset="utf-8"><title>Tidelock config</title><p>Signed configuration feeds for <a href="https://efficlab.com/tidelock/">Tidelock</a>. See <a href="v1/index.json">v1/index.json</a> (<a href="https://efficlab.com/tidelock/privacy.html">Privacy</a> · <a href="https://efficlab.com/tidelock/terms.html">Terms</a>).</p>\n');
 writeFileSync(join(out, '.nojekyll'), '');
 console.log(`built ${index.length} feed(s): ${index.map((f) => `${f.name}@${f.version}`).join(', ')}`);
